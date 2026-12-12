@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Англійська 1–11 клас</title>
+<meta name="claude:search" content="Навчальний сайт з англійської мови для школярів з 1 по 11 клас за шкільною програмою. Оберіть клас, щоб побачити теми, слова й тест до кожного юніту, повні правила граматики з тестом і довідник (з 5 по 9 клас — юніти підручників Prepare за 5 блоками, у 10–11 класі — 20 тем програми за блоками), правила граматики з прикладами, словник з озвученням і картками та короткий тест із підрахунком балів. Перша сторінка — реєстрація та вхід за електронною поштою і паролем; після входу відкривається клас учня і зберігається особистий прогрес. Оформлений як яскравий плакат із червоним двоповерховим автобусом, вікна якого — номери класів.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121420);--ink:light-dark(#151826,#eef0f7);--soft:light-dark(#5b6075,#a6abc0);
+--red:#c8102e;--redd:#8f0b21;--blue:light-dark(#1d3c8f,#8fb0ff);--sun:#ffc928;
+--panel:light-dark(#f4f6fb,#1b1e2d);--line:light-dark(#dfe3ee,#2c3045);--glass:light-dark(#cfe7ff,#2b4a74)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;margin:0}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+
+header{background:var(--red);color:#fff;padding:10px max(5vw,16px);position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{font:700 22px Fredoka,sans-serif;text-decoration:none;margin-right:auto}
+header nav{display:flex;gap:4px;flex-wrap:wrap}
+header nav a{text-decoration:none;font-weight:700;padding:10px 12px;border-radius:10px}
+header nav a:hover{background:#fff2}
+@media(max-width:820px){header nav a:last-child{display:none}header nav a{padding:10px 8px}}@media(max-width:600px){header nav{display:none}}
+
+.hero{background:var(--red);color:#fff;padding-top:clamp(20px,3vw,40px);padding-bottom:0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(16px,3vw,48px);align-items:end}
+.hero h1{font-size:clamp(34px,5vw,52px);margin-bottom:14px}
+.hero p{margin:0 0 18px;max-width:34em;color:#ffe9ec}
+.hero .txt{padding-bottom:clamp(24px,4vw,56px)}
+.cta{display:inline-block;background:var(--sun);color:#1a1300;font-weight:800;text-decoration:none;padding:12px 20px;border-radius:12px}
+.levels{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;font-size:15px}
+.levels span{background:#fff2;padding:4px 10px;border-radius:99px}
+.bus{width:100%;height:auto;display:block}
+.win rect{fill:url(#glass);transition:fill .15s}
+.win:hover rect,.win.on rect{fill:var(--sun)}
+.win text{font:700 30px Fredoka,sans-serif;fill:#0d2547;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.win{cursor:pointer}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .txt{padding-bottom:0}}
+
+.picker{background:var(--panel);border-bottom:1px solid var(--line);padding:12px max(5vw,16px);position:sticky;top:64px;z-index:4}
+.grades{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.grades a{flex:none;min-width:48px;height:48px;display:grid;place-items:center;border-radius:12px;text-decoration:none;font:700 19px Fredoka,sans-serif;background:var(--bg);border:2px solid var(--line);position:relative}
+.grades a.on{background:var(--blue);color:var(--bg);border-color:var(--blue)}
+.grades a i{position:absolute;bottom:4px;width:6px;height:6px;border-radius:50%;background:var(--red)}
+
+.ghead{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:end;margin-bottom:28px}
+.ghead h2{font-size:clamp(36px,6vw,64px);color:var(--red)}
+.ghead .meta{color:var(--soft);font-weight:700}
+.ghead .lvl{background:var(--blue);color:var(--bg);font-weight:800;padding:4px 12px;border-radius:99px;font-size:15px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,3vw,40px)}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+h3{font-size:26px;margin:0 0 14px}
+.topics{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.topics li label{display:flex;gap:12px;align-items:center;background:var(--panel);border-radius:12px;padding:10px 14px;cursor:pointer;min-height:48px}
+.topics .blk{font:600 18px Fredoka,sans-serif;color:var(--red);margin-top:10px}
+.topics input{width:22px;height:22px;accent-color:var(--red);flex:none}
+.topics input:checked+span{text-decoration:line-through;color:var(--soft)}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:14px 0 4px}
+.bar b{display:block;height:100%;background:var(--red);transition:width .3s}
+.small{font-size:14px;color:var(--soft)}
+
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.rule{background:var(--panel);border-radius:14px;padding:16px 18px}
+.rule h4{margin:0 0 6px;font:600 19px Fredoka,sans-serif;color:var(--blue)}
+.rule p{margin:0 0 8px}
+.rule .ex{font-style:italic;border-left:3px solid var(--sun);padding-left:10px;margin:0}
+
+.vhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:36px 0 14px}
+.vhead h3{margin:0}
+.tg{background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px 14px;font-weight:700;color:var(--ink);min-height:44px}
+.tg[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.units{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:6px}
+.units[hidden],.vt:empty{display:none}
+.units button{flex:none;min-width:44px;height:44px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 17px Fredoka,sans-serif}
+.units button[aria-selected=true]{background:var(--red);border-color:var(--red);color:#fff}
+.units button:disabled{opacity:.35;cursor:default}
+.vt{font:600 20px Fredoka,sans-serif;margin:6px 0 14px}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:10px}
+.w{display:flex;align-items:center;gap:8px;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:10px 10px 10px 14px;text-align:left;color:var(--ink);min-height:64px}
+.w div{flex:1}
+.w b{display:block;font-size:18px}
+.w span{color:var(--soft);font-size:15px}
+.hide .w span{visibility:hidden}
+.hide .w.open span{visibility:visible}
+.say{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--red);display:grid;place-items:center}
+.say svg{width:20px;height:20px;fill:#fff}
+
+.quiz{background:var(--blue);color:var(--bg);margin-top:40px;border-radius:20px;padding:clamp(18px,3vw,32px)}
+.quiz h3{color:var(--bg)}
+.q{margin-bottom:18px}
+.q p{margin:0 0 8px;font-weight:700}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{border:2px solid currentColor;background:transparent;color:inherit;border-radius:12px;padding:10px 16px;min-height:44px;font-weight:700}
+.opts button.sel{background:var(--bg);color:var(--ink)}
+.opts button.ok{background:#1f9d55;border-color:#1f9d55;color:#fff}
+.opts button.bad{background:var(--red);border-color:var(--red);color:#fff}
+.qfoot{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{background:var(--sun);color:#1a1300;border:0;border-radius:12px;padding:12px 20px;font-weight:800;min-height:44px}
+.btn.alt{background:transparent;color:inherit;border:2px solid currentColor}
+.sc{font:600 22px Fredoka,sans-serif}
+.qtabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.qtabs button{border:2px solid currentColor;background:transparent;color:inherit;border-radius:12px;padding:10px 16px;min-height:44px;font-weight:800}
+.qtabs button[aria-selected=true]{background:var(--sun);border-color:var(--sun);color:#1a1300}
+.qu{flex-wrap:wrap;overflow:visible}
+.qu button{background:transparent;color:inherit;border-color:currentColor}
+.qu button[aria-selected=true]{background:var(--sun);border-color:var(--sun);color:#1a1300}
+.qu button:disabled{opacity:.35}
+.qsub{margin:0 0 16px;opacity:.85}
+button.rule{display:block;width:100%;text-align:left;font:inherit;color:inherit;border:2px solid transparent;cursor:pointer}
+button.rule:hover{border-color:var(--blue)}
+.more{display:inline-block;margin-top:10px;font-weight:800;color:var(--red)}
+.gref{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.gref button{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:44px;font-weight:700}
+.gref button:hover{border-color:var(--red)}
+.gdlg{width:min(100%,780px);max-height:calc(100% - 8px);overflow-y:auto}
+.gdh{display:flex;gap:12px;align-items:start;justify-content:space-between}
+.x{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--panel);color:var(--ink);font:700 24px/1 Nunito,sans-serif}
+.gdlg h3{font-size:21px;margin:22px 0 8px}
+.gdlg ul{margin:0;padding-left:20px}.gdlg li{margin:4px 0}
+.ft{width:100%;border-collapse:collapse;font-size:15px}
+.ft td{border-top:1px solid var(--line);padding:8px 10px 8px 0;vertical-align:top}
+.ft td:first-child{font-weight:800;color:var(--red);white-space:nowrap}
+.ft td:last-child{font-style:italic}
+.mis{display:grid;gap:6px}.mis div{background:var(--panel);border-radius:10px;padding:8px 12px}
+.mis s{color:var(--red)}.mis b{color:#1f9d55}
+.gq{background:var(--blue);color:var(--bg);border-radius:16px;padding:16px}
+.dlg .gq .btn.alt{color:var(--bg)}
+.units button{position:relative}.units button i{position:absolute;bottom:3px;left:50%;margin-left:-3px;width:6px;height:6px;border-radius:50%;background:var(--sun)}
+
+.plan{background:var(--panel)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:14px;margin-top:20px}
+.step{background:var(--bg);border-radius:16px;padding:18px}
+.step strong{display:block;font:600 34px Fredoka,sans-serif;color:var(--red)}
+.step span{font-weight:700}
+.step p{margin:6px 0 0;color:var(--soft);font-size:15px}
+footer{background:var(--ink);color:var(--bg);font-size:15px}
+footer p{margin:0}
+.acct{background:var(--sun);color:#1a1300;border:0;border-radius:12px;padding:10px 16px;font-weight:800;min-height:44px}
+.ov[hidden],.gate[hidden],.gate [hidden]{display:none}
+body.gated{overflow:hidden}
+.gate{position:fixed;inset:0;z-index:20;background:var(--red);color:#fff;overflow-y:auto;display:grid;place-items:center;padding:24px max(5vw,16px)}
+.gin{width:min(100%,1040px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:clamp(24px,5vw,64px);align-items:center}
+.gate .logo{display:block;font:700 24px Fredoka,sans-serif;margin-bottom:18px}
+.gate h1{font-size:clamp(36px,5.5vw,56px);margin-bottom:16px}
+.gate .lead{color:#ffe9ec;margin:0 0 20px;max-width:30em}
+.perks{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.perks li{display:flex;gap:12px;align-items:center;font-weight:700}
+.perks b{flex:none;width:36px;height:36px;border-radius:50%;background:var(--sun);color:#1a1300;display:grid;place-items:center;font:700 18px Fredoka,sans-serif}
+.gate .dlg{width:100%;border-top:0;box-shadow:0 18px 0 var(--redd)}
+#gLoad{font:600 22px Fredoka,sans-serif;text-align:center;padding:40px 0;color:var(--soft)}
+@media(max-width:820px){.gin{grid-template-columns:minmax(0,1fr)}}
+.ov{position:fixed;inset:0;background:#0009;z-index:10;display:grid;place-items:center;padding:16px}
+.dlg{background:var(--bg);color:var(--ink);border-radius:20px;padding:clamp(20px,4vw,32px);width:min(100%,440px);border-top:10px solid var(--red)}
+.dlg h2{font-size:32px;margin-bottom:8px}
+.dlg p{margin:0 0 16px;color:var(--soft)}
+.dlg label{display:block;font-weight:800;margin:14px 0 6px}
+.dlg input,.dlg select{width:100%;font:16px Nunito,sans-serif;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);min-height:48px}
+.gpick{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.gpick button{min-height:60px;border-radius:14px;border:2px solid var(--line);background:var(--panel);color:var(--ink);font:700 22px Fredoka,sans-serif;display:grid;place-items:center;align-content:center;gap:3px;line-height:1;padding:6px 2px;transition:background .15s,border-color .15s,transform .15s}
+.gpick button small{font:800 11px Nunito,sans-serif;color:var(--soft);white-space:nowrap}
+.gpick button:hover{border-color:var(--red);transform:translateY(-2px)}
+.gpick button[aria-checked=true]{background:var(--red);border-color:var(--red);color:#fff}
+.gpick button[aria-checked=true] small{color:#ffe9ec}
+@media(max-width:420px){.gpick{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--panel);border-radius:14px;padding:4px;margin-bottom:16px}
+.tabs button{border:0;background:transparent;color:var(--ink);font:600 18px Fredoka,sans-serif;min-height:44px;border-radius:10px}
+.tabs button[aria-selected=true]{background:var(--red);color:#fff}
+.chk{display:flex!important;align-items:center;gap:10px;font-weight:700!important;cursor:pointer}
+.dlg .chk input{width:22px;height:22px;min-height:0;accent-color:var(--red)}
+.dlg .note{font-size:14px;margin:14px 0 0}
+.dlg .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.dlg .btn.alt{color:var(--ink)}
+#msg{color:var(--red);font-weight:700;min-height:1.5em;margin:10px 0 0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body class="gated">
+<div class="gate" id="gate"><div class="gin">
+  <div>
+    <span class="logo">English 1–11</span>
+    <h1 id="gTitle">Реєстрація учня</h1>
+    <p class="lead">Зареєструйтеся, щоб почати вивчати англійську за шкільною програмою з 1 по 11 клас.</p>
+    <ul class="perks"><li><b>1</b>Теми, граматика і слова вашого класу</li><li><b>2</b>Озвучення слів і картки для повторення</li><li><b>3</b>Тести й особистий прогрес</li></ul>
+  </div>
+  <form class="dlg" id="gForm" aria-labelledby="gTitle" novalidate>
+    <p id="gLoad" aria-live="polite">Завантаження…</p>
+    <div id="gBody" hidden>
+      <div class="tabs" role="tablist"><button type="button" role="tab" id="tReg" aria-selected="true">Реєстрація</button><button type="button" role="tab" id="tLog" aria-selected="false">Вхід</button></div>
+      <p id="gSub"></p>
+      <div id="xName"><label for="gName">Ім’я</label><input id="gName" maxlength="40" autocomplete="given-name"></div>
+      <label for="gMail">Електронна пошта</label><input id="gMail" type="email" maxlength="80" autocomplete="email" inputmode="email" placeholder="name@example.com">
+      <label for="gPass">Пароль</label><input id="gPass" type="password" maxlength="64" autocomplete="new-password" placeholder="щонайменше 6 символів">
+      <div id="xReg"><label for="gPass2">Повторіть пароль</label><input id="gPass2" type="password" maxlength="64" autocomplete="new-password">
+      <label id="gGradeL">Клас</label><select id="gGrade" hidden></select></div>
+      <label class="chk"><input type="checkbox" id="gShow"> Показати пароль</label>
+      <p id="gMsg" aria-live="polite" style="color:var(--red);font-weight:700;min-height:1.5em;margin:10px 0 0"></p>
+      <div class="row"><button class="btn" id="gSave" type="submit">Зареєструватися</button></div>
+      <p class="note">Пароль зберігається в зашифрованому вигляді. Відновити його поштою не можна — сайт не надсилає листів, тому запам’ятайте пароль.</p>
+    </div>
+  </form>
+</div></div>
+<header><div class="wrap">
+  <a class="logo" href="#top">English 1–11</a>
+  <nav><a href="#grade">Класи</a><a href="#words">Слова</a><a href="#test">Тест</a><a href="#grammar">Граматика</a></nav>
+  <button class="acct" id="acct" type="button">Профіль</button>
+</div></header>
+
+<section class="band hero" id="top"><div class="wrap">
+  <div class="txt">
+    <h1>Англійська за шкільною програмою</h1>
+    <p>З 1 по 11 клас: теми, граматика з прикладами, слова з озвученням і короткий тест для кожного класу. Натисніть на віконце автобуса — відкриється ваш клас.</p>
+    <a class="cta" href="#grade">Обрати клас</a>
+    <div class="levels"><span>1–4 клас: Starter–A1</span><span>5–7 клас: A2</span><span>8–9 клас: B1</span><span>10–11 клас: B1+–B2</span></div>
+  </div>
+  <svg class="bus" viewBox="0 0 600 380" role="img" aria-label="Червоний двоповерховий автобус, вікна пронумеровані від 1 до 11">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2324f"/><stop offset="1" stop-color="#ff8a7a"/></linearGradient>
+      <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8f4ff"/><stop offset="1" stop-color="#9fcaf2"/></linearGradient>
+      <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e4213f"/><stop offset="1" stop-color="#b10d28"/></linearGradient>
+      <clipPath id="bc"><rect x="50" y="70" width="500" height="250" rx="30"/></clipPath>
+    </defs>
+    <rect width="600" height="380" fill="url(#sky)"/>
+    <circle cx="470" cy="70" r="40" fill="#ffd96a" opacity=".9"/>
+    <g fill="#f4a2a6">
+      <rect x="0" y="150" width="70" height="200"/><rect x="80" y="120" width="60" height="230"/><rect x="250" y="140" width="90" height="210"/><rect x="380" y="160" width="80" height="190"/>
+      <rect x="520" y="60" width="38" height="290"/><path d="M516 60 L539 18 L562 60Z"/>
+    </g>
+    <circle cx="539" cy="92" r="13" fill="#fff4e0"/><path d="M539 84v8h6" stroke="#8f0b21" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <rect y="330" width="600" height="50" fill="#5a1220"/>
+    <rect x="0" y="352" width="600" height="4" fill="#ffc928" opacity=".6"/>
+    <ellipse cx="300" cy="334" rx="260" ry="12" fill="#2a0710" opacity=".55"/>
+    <g clip-path="url(#bc)">
+      <rect x="50" y="70" width="500" height="250" fill="url(#body)"/>
+      <rect x="50" y="70" width="500" height="10" fill="#ff5c74"/>
+      <rect x="50" y="286" width="500" height="34" fill="#7f0a1d"/>
+      <rect x="50" y="186" width="500" height="22" fill="#f3e6c8"/>
+    </g>
+    <text x="300" y="198" text-anchor="middle" dominant-baseline="central" font-family="Fredoka,sans-serif" font-weight="700" font-size="15" fill="#8f0b21">SCHOOL ENGLISH · 1–11</text>
+    <g id="wins"></g>
+    <rect x="80" y="218" width="46" height="68" rx="6" fill="#3b0812"/><rect x="85" y="223" width="16" height="58" rx="3" fill="#9fcaf2" opacity=".7"/><rect x="105" y="223" width="16" height="58" rx="3" fill="#9fcaf2" opacity=".7"/>
+    <rect x="530" y="240" width="18" height="12" rx="3" fill="#fff1b8"/>
+    <g fill="#1c1c24"><circle cx="160" cy="318" r="32"/><circle cx="450" cy="318" r="32"/></g>
+    <g fill="#b9bccb"><circle cx="160" cy="318" r="13"/><circle cx="450" cy="318" r="13"/></g>
+  </svg>
+</div></section>
+
+<nav class="picker" aria-label="Класи"><div class="wrap grades" id="grades"></div></nav>
+
+<main class="band" id="grade"><div class="wrap">
+  <div class="ghead"><h2 id="gt">5 клас</h2><span class="lvl" id="gl">A2</span><span class="meta" id="gm"></span></div>
+  <div class="grid">
+    <section>
+      <h3 id="th">Теми року</h3>
+      <ul class="topics" id="topics"></ul>
+      <div class="bar"><b id="tb"></b></div>
+      <div class="small" id="tp"></div>
+    </section>
+    <section>
+      <h3>Граматика</h3>
+      <div class="rules" id="rules"></div>
+    </section>
+  </div>
+
+  <div class="vhead" id="words"><h3>Словник</h3>
+    <button class="tg" id="hideBtn" aria-pressed="false">Сховати переклад</button>
+  </div>
+  <div class="units" id="vu" role="tablist" aria-label="Юніти"></div>
+  <p class="vt" id="vt"></p>
+  <div class="words" id="wl"></div>
+  <p class="small">Для 5–11 класу оберіть номер юніту — слова дібрано за його темою; юніт для тесту можна обрати прямо в тесті. Натисніть на круглу кнопку, щоб почути слово. У режимі «Сховати переклад» натисніть на картку, щоб перевірити себе.</p>
+
+  <section class="quiz" id="test">
+    <h3>Тест</h3>
+    <div class="qtabs" role="tablist"><button type="button" role="tab" id="qtW">Слова юніту</button><button type="button" role="tab" id="qtG">Граматика класу</button></div>
+    <div class="units qu" id="qu" role="tablist" aria-label="Оберіть юніт для тесту"></div>
+    <p class="qsub" id="qsub"></p>
+    <div id="qs"></div>
+  </section>
+</div></main>
+
+<section class="band" id="grammar" style="background:var(--panel)"><div class="wrap">
+  <h2 style="font-size:clamp(30px,4vw,44px)">Довідник граматики</h2>
+  <p style="margin:10px 0 0;color:var(--soft)">Натисніть на тему — відкриється повне правило з таблицею, прикладами, типовими помилками і тестом.</p>
+  <div class="gref" id="gref"></div>
+</div></section>
+
+<footer class="band"><div class="wrap"><p>English 1–11 — теми й рівні складено за загальною шкільною програмою; порядок тем у вашому підручнику може відрізнятися. Акаунти (пошта, ім’я, клас, пароль у зашифрованому вигляді) і прогрес зберігаються у вашому акаунті Claude, а без входу в Claude — у цьому браузері.</p></div></footer>
+
+<div class="ov" id="gov" hidden><div class="dlg gdlg" role="dialog" aria-modal="true" aria-labelledby="gdT">
+  <div class="gdh"><h2 id="gdT"></h2><button class="x" id="gdX" type="button" aria-label="Закрити">×</button></div>
+  <div id="gdB"></div>
+  <h3>Перевір себе</h3>
+  <div class="gq" id="gdQ"></div>
+</div></div>
+<div class="ov" id="ov" hidden><form class="dlg" id="reg" role="dialog" aria-modal="true" aria-labelledby="regT">
+  <h2 id="regT">Мій профіль</h2>
+  <p id="regSub"></p>
+  <label for="rName">Ім’я</label><input id="rName" maxlength="40" autocomplete="given-name" required>
+  <label id="rGradeL">Клас</label><select id="rGrade" hidden></select>
+  <p id="msg" aria-live="polite"></p>
+  <div class="row"><button class="btn" id="rSave" type="submit">Зберегти</button><button class="btn alt" id="rCancel" type="button">Скасувати</button><button class="btn alt" id="rOut" type="button">Вийти</button></div>
+</form></div>
+<script>
+{
+const G=[
+{l:'Starter',t:['Абетка і звуки','Привітання і знайомство','Кольори','Числа 1–10','Моя сім’я','Тварини','Іграшки','Їжа'],
+r:[['I am / My name is','Так ми називаємо себе. I am = I\'m.','I\'m Tom. I\'m seven. My name is Ann.'],['This is / It is','Показуємо предмет і описуємо його.','This is a cat. It is black.'],['a / an','a — перед приголосним звуком, an — перед голосним.','a dog, a pen, an apple, an egg'],['Багато предметів: +s','Щоб утворити множину, додаємо -s.','cat → cats, pen → pens']],
+w:'cat|кішка;dog|собака;red|червоний;blue|синій;green|зелений;one|один;ten|десять;mother|мама;father|тато;sister|сестра;brother|брат;apple|яблуко',
+q:[['___ apple','a|an|the','an'],['Як англійською «собака»?','cat|dog|frog','dog'],['I ___ Tom.','am|is|are','am'],['One, two, ___','three|five|ten','three'],['Багато книжок: book → ?','books|bookes|book','books']]},
+{l:'Starter–A1',t:['Моє тіло','Одяг','Шкільне приладдя','Числа 11–20','Мій дім','Що я вмію','Ігри','Погода'],
+r:[['have got / has got','У мене є: I have got. У нього/неї: he/she has got.','I have got a ball. She has got a doll.'],['can / can\'t','Вмію чи не вмію. Після can дієслово без змін.','I can swim. I can\'t fly.'],['there is / there are','Є, знаходиться: is — для одного, are — для багатьох.','There is a bed. There are two chairs.'],['in, on, under','in — в, on — на, under — під.','The cat is under the table.']],
+w:'head|голова;hand|рука (кисть);leg|нога;eyes|очі;dress|сукня;shoes|туфлі;pencil|олівець;bag|сумка;table|стіл;chair|стілець;swim|плавати;jump|стрибати',
+q:[['She ___ got a pen.','have|has|is','has'],['I ___ swim.','can|cans|am','can'],['There ___ two cats.','is|are|am','are'],['М’яч у коробці: The ball is ___ the box.','in|on|under','in'],['Як англійською «олівець»?','pen|pencil|ruler','pencil']]},
+{l:'A1',t:['Розпорядок дня','Дні тижня','Місяці','Їжа і напої','Хобі','Моє місто','Пори року і погода','Дикі та свійські тварини'],
+r:[['Present Simple','Звичайні дії, що повторюються. З he/she/it — закінчення -s. Запитання: do/does.','He plays football every day. Do you like milk?'],['Present Continuous','Дія просто зараз: am/is/are + дієслово з -ing.','Look! She is dancing.'],['Присвійний \'s','Чий предмет: ім’я + \'s.','This is Tom\'s bag.'],['to be у запитаннях','Ставимо am/is/are на початок.','Are you happy? Is he at school?']],
+w:'Monday|понеділок;Sunday|неділя;breakfast|сніданок;milk|молоко;bread|хліб;winter|зима;summer|літо;get up|вставати;play|грати;read|читати;park|парк;street|вулиця',
+q:[['He ___ football every day.','play|plays|playing','plays'],['___ you like milk?','Do|Does|Are','Do'],['Look! She ___ dancing.','is|are|does','is'],['This is Tom___ bag.','\'s|s|is','\'s'],['Як англійською «зима»?','summer|winter|spring','winter']]},
+{l:'A1',t:['Час і годинник','Магазини і покупки','Свята','Професії','Здоров’я','Подорожі','Природа','Моя країна'],
+r:[['was / were','Минулий час to be: I/he/she/it was, we/you/they were.','I was at home yesterday. They were in the park.'],['Past Simple: -ed','Правильні дієслова в минулому отримують -ed.','She watched TV yesterday.'],['Порівняння: -er, -est','Короткі прикметники: big → bigger → the biggest.','An elephant is bigger than a dog.'],['Котра година?','o\'clock — рівно, half past — половина, quarter — чверть.','It\'s three o\'clock. It\'s half past three.']],
+w:'o\'clock|рівно (про час);shop|магазин;buy|купувати;cheap|дешевий;expensive|дорогий;doctor|лікар;teacher|учитель;holiday|свято, канікули;river|річка;forest|ліс;yesterday|учора;bigger|більший',
+q:[['I ___ at home yesterday.','was|were|am','was'],['They ___ in the park last Sunday.','was|were|is','were'],['She ___ TV yesterday.','watch|watched|watches','watched'],['An elephant is ___ than a dog.','big|bigger|biggest','bigger'],['3:30 — It\'s half past ___.','three|four|two','three']]},
+{l:'A1',b:'Prepare 5',t:['Unit 1. All about me — Усе про мене','Unit 2. My family — Моя сім’я','Unit 3. My home — Мій дім','Unit 4 — назва уточнюється за підручником','Unit 5 — назва уточнюється за підручником','Unit 6 — назва уточнюється за підручником','Unit 7 — назва уточнюється за підручником','Unit 8 — назва уточнюється за підручником','Unit 9 — назва уточнюється за підручником','Unit 10. Things we do — Чим ми займаємося','Unit 11. My digital life — Моє цифрове життя','Unit 12. Working life — Професії','Unit 13 — назва уточнюється за підручником','Unit 14 — назва уточнюється за підручником','Unit 15 — назва уточнюється за підручником','Unit 16 — назва уточнюється за підручником','Unit 17 — назва уточнюється за підручником','Unit 18 — назва уточнюється за підручником','Unit 19. A fantastic concert — Концерт','Unit 20. Animals — Тварини'],
+v:["name|ім’я;age|вік;birthday|день народження;favourite|улюблений;country|країна;hobby|хобі", "parents|батьки;grandmother|бабуся;grandfather|дідусь;aunt|тітка;uncle|дядько;cousin|двоюрідний брат, сестра", "kitchen|кухня;bedroom|спальня;bathroom|ванна кімната;living room|вітальня;sofa|диван;garden|сад", "", "", "", "", "", "", "always|завжди;usually|зазвичай;often|часто;sometimes|іноді;never|ніколи;homework|домашнє завдання", "computer|комп’ютер;tablet|планшет;app|застосунок;download|завантажувати;password|пароль;online|онлайн", "job|робота;vet|ветеринар;nurse|медсестра;pilot|пілот;office|офіс;uniform|форма", "", "", "", "", "", "", "concert|концерт;band|гурт;singer|співак;guitar|гітара;drums|барабани;ticket|квиток", "elephant|слон;giraffe|жираф;monkey|мавпа;lion|лев;tail|хвіст;wild|дикий"],
+
+r:[['Past Simple: неправильні дієслова','Другу форму треба вивчити: go – went, see – saw, have – had.','We went to London last summer.'],['Past Simple: запитання і заперечення','did / didn\'t + дієслово в початковій формі.','Did you see the film? I didn\'t go.'],['some / any, much / many','some — у ствердженнях, any — у запитаннях і запереченнях. much — незлічувані, many — злічувані.','Is there any bread? How much milk? How many eggs?'],['be going to','Плани й наміри.','I am going to visit my granny.']],
+w:'subject|шкільний предмет;timetable|розклад;friend|друг;healthy|корисний, здоровий;vegetables|овочі;went|пішов (go);saw|побачив (see);country|країна;capital|столиця;Christmas|Різдво;travel|подорожувати;weekend|вихідні',
+q:[['We ___ to London last summer.','go|went|goed','went'],['___ you see the film?','Did|Do|Was','Did'],['How ___ milk do you need?','many|much|any','much'],['Is there ___ bread?','some|any|a','any'],['I ___ going to visit Granny.','am|is|do','am']]},
+{l:'A2',b:'Prepare 6',t:['Unit 1. Sports and games — Спорт та ігри','Unit 2. This is my day — Мій день','Unit 3. Great sounds — Музика','Unit 4. It was awesome! — Це було чудово!','Unit 5. Moments in history — Моменти історії','Unit 6. What a great job! — Професії','Unit 7. An exciting trip — Подорож','Unit 8. Favourite places — Улюблені місця','Unit 9. Clothes and fashion — Одяг і мода','Unit 10. Buying things — Покупки','Unit 11. Eating out — У кафе й ресторані','Unit 12. The latest technology — Нові технології','Unit 13. Healthy bodies — Здоров’я','Unit 14. Getting around town — Містом','Unit 15. Mysteries in nature — Загадки природи','Unit 16. Amazing animals — Дивовижні тварини','Unit 17. What are you watching? — Фільми й серіали','Unit 18. Magazines and books — Журнали й книжки','Unit 19. School can be fun! — Школа','Unit 20. Families — Сім’я'],
+v:["football|футбол;tennis|теніс;team|команда;win|вигравати;lose|програвати;score|рахунок; забивати", "wake up|прокидатися;have breakfast|снідати;brush teeth|чистити зуби;go to bed|лягати спати;early|рано;late|пізно", "music|музика;song|пісня;piano|піаніно;violin|скрипка;loud|гучний;quiet|тихий", "awesome|приголомшливий;boring|нудний;exciting|захопливий;scary|страшний;funny|смішний;weekend|вихідні", "century|століття;king|король;queen|королева;castle|замок;ancient|стародавній;invent|винаходити", "firefighter|пожежник;engineer|інженер;chef|кухар;farmer|фермер;earn|заробляти;hard-working|працьовитий", "trip|поїздка;suitcase|валіза;map|мапа;hotel|готель;beach|пляж;mountains|гори", "library|бібліотека;museum|музей;cinema|кінотеатр;stadium|стадіон;square|площа;bridge|міст", "jacket|куртка;jeans|джинси;sweater|светр;boots|черевики;trainers|кросівки;fashionable|модний", "price|ціна;cost|коштувати;money|гроші;change|решта;customer|покупець;sale|розпродаж", "menu|меню;waiter|офіціант;order|замовляти;dessert|десерт;bill|рахунок;delicious|смачний", "smartphone|смартфон;screen|екран;charger|зарядний пристрій;battery|батарея;camera|камера;robot|робот", "heart|серце;muscle|м’яз;exercise|вправа;sleep|сон;headache|головний біль;healthy|здоровий", "bus stop|зупинка;train station|вокзал;turn left|повернути ліворуч;straight on|прямо;corner|ріг;traffic lights|світлофор", "volcano|вулкан;desert|пустеля;ocean|океан;cave|печера;storm|буря;mystery|таємниця", "dolphin|дельфін;shark|акула;whale|кит;bat|кажан;insect|комаха;feather|перо", "series|серіал;cartoon|мультфільм;comedy|комедія;documentary|документальний фільм;channel|канал;episode|серія", "magazine|журнал;novel|роман;comic|комікс;character|персонаж;story|історія;page|сторінка", "subject|предмет;maths|математика;history|історія (предмет);science|природознавство;break|перерва;exam|іспит", "relatives|родичі;twins|близнюки;only child|єдина дитина;get on with|ладнати з;look after|піклуватися;similar|схожий"],
+
+r:[['Future Simple: will','Рішення в момент мовлення і передбачення.','I think it will rain tomorrow.'],['Present Perfect','have/has + третя форма дієслова: результат до теперішнього моменту. Слова-підказки: already, yet, never, just.','I have already finished. She has never been to Paris.'],['more / most, good – better – best','Довгі прикметники: more interesting, the most interesting.','This is the best film of the year.'],['must, have to, should','must — повинен, have to — доводиться, should — варто (порада).','You should see a doctor.']],
+w:'tall|високий;kind|добрий;lazy|лінивий;cloudy|хмарно;underground|метро;ticket|квиток;already|вже;yet|ще (у запитанні); вже;never|ніколи;should|варто;must|повинен;sights|пам’ятки',
+q:[['I think it ___ rain tomorrow.','will|is|does','will'],['I have ___ finished.','already|yet|ago','already'],['This is the ___ film of the year.','good|better|best','best'],['You ___ see a doctor.','should|shoulds|are','should'],['She ___ never been to Paris.','has|have|is','has']]},
+{l:'A2',b:'Prepare 7',t:['Unit 1. It\'s a challenge! — Випробування','Unit 2. Our changing planet — Наша планета змінюється','Unit 3. On holiday — На канікулах','Unit 4. My place — Мій дім і район','Unit 5. School — Школа','Unit 6. Favourite things — Улюблені речі','Unit 7. Adventure holidays — Активний відпочинок','Unit 8. Life in the future — Життя в майбутньому','Unit 9. Sports, games and activities — Спорт та ігри','Unit 10. Useful websites — Корисні сайти','Unit 11. City living — Життя в місті','Unit 12. Films — Фільми','Unit 13. Life experiences — Життєвий досвід','Unit 14. Spending money — Гроші й покупки','Unit 15. Free time — Вільний час','Unit 16. Languages of the world — Мови світу','Unit 17. Staying healthy — Здоров’я','Unit 18. From cover to cover — Книжки','Unit 19. Different ingredients — Їжа і продукти','Unit 20. Life changes — Зміни в житті'],
+v:["challenge|випробування, виклик;climb|підійматися;brave|сміливий;dangerous|небезпечний;succeed|досягти успіху;give up|здаватися", "climate|клімат;pollution|забруднення;recycle|переробляти;rubbish|сміття;plastic|пластик;save energy|заощаджувати енергію", "abroad|за кордоном;sightseeing|огляд пам’яток;souvenir|сувенір;tent|намет;luggage|багаж;flight|рейс", "neighbourhood|район;flat|квартира;neighbour|сусід;upstairs|нагорі;furniture|меблі;cosy|затишний", "timetable|розклад;uniform|шкільна форма;classmate|однокласник;canteen|їдальня;test|контрольна;marks|оцінки", "collection|колекція;poster|постер;headphones|навушники;skateboard|скейтборд;gift|подарунок;own|володіти", "kayaking|каякінг;rafting|рафтинг;hiking|піший туризм;camping|кемпінг;guide|гід;equipment|спорядження", "future|майбутнє;probably|ймовірно;driverless car|безпілотний автомобіль;space|космос;predict|передбачати;possible|можливий", "competition|змагання;coach|тренер;player|гравець;match|матч;skating|катання на ковзанах;chess|шахи", "website|сайт;search|шукати;link|посилання;share|ділитися;post|допис;safe|безпечний", "crowded|людний;noisy|галасливий;traffic|рух, затори;pavement|тротуар;skyscraper|хмарочос;suburbs|передмістя", "actor|актор;director|режисер;plot|сюжет;scene|сцена;horror film|фільм жахів;special effects|спецефекти", "experience|досвід;ever|колись;already|вже;just|щойно;yet|ще, вже (у запитаннях);achieve|досягати", "pocket money|кишенькові гроші;save|заощаджувати;spend|витрачати;afford|дозволити собі;bargain|вигідна покупка;receipt|чек", "hang out|проводити час разом;board game|настільна гра;join a club|вступити до клубу;relax|відпочивати;bored|знуджений;spare time|вільний час", "language|мова;native speaker|носій мови;translate|перекладати;accent|акцент;fluent|вільний (про мову);dictionary|словник", "diet|харчування;vitamins|вітаміни;fit|у гарній формі;junk food|шкідлива їжа;stressed|у стресі;ill|хворий", "author|автор;cover|обкладинка;chapter|розділ;fiction|художня література;borrow|позичати;recommend|рекомендувати", "flour|борошно;butter|вершкове масло;recipe|рецепт;boil|варити;fry|смажити;spicy|гострий", "grow up|дорослішати;move house|переїжджати;retire|виходити на пенсію;get married|одружуватися;graduate|закінчити навчання;change|змінюватися"],
+
+r:[['Present Perfect або Past Simple','Past Simple — коли є точний час у минулому (yesterday, in 2020). Present Perfect — важливий результат зараз.','I did it yesterday. I have lost my key.'],['Past Continuous','was/were + -ing: процес у момент у минулому.','While I was watching TV, the phone rang.'],['used to','Звичка в минулому, якої вже немає.','I used to play the piano.'],['Артиклі a / the','a — один із багатьох, уперше; the — відомий, єдиний.','I saw a dog. The dog was big. The Sun is a star.']],
+w:'teenager|підліток;environment|довкілля;pollution|забруднення;recycle|переробляти;newspaper|газета;website|сайт;author|автор;novel|роман;abroad|за кордоном;passport|паспорт;competition|змагання;while|поки, тоді як',
+q:[['I ___ my homework yesterday.','have done|did|do','did'],['I ___ lost my key, so I can\'t open the door.','have|did|was','have'],['While I ___ TV, the phone rang.','watched|was watching|watch','was watching'],['I ___ to play the piano, but now I don\'t.','used|use|was','used'],['___ Sun is a star.','The|A|—','The']]},
+{l:'B1',b:'Prepare 8',t:['Unit 1. All about me — Усе про мене','Unit 2. In fashion — У моді','Unit 3. My way of life — Мій спосіб життя','Unit 4. Champions — Чемпіони','Unit 5. Call the police! — Викличте поліцію!','Unit 6. City life — Життя в місті','Unit 7. Getting on — Стосунки з людьми','Unit 8. Going away — Подорожі','Unit 9. Shop till you drop — Покупки','Unit 10. Taste this! — Їжа: спробуй!','Unit 11. A healthy future — Здорове майбутнє','Unit 12. Incredible wildlife — Дивовижна дика природа','Unit 13. Mixed feelings — Почуття й емоції','Unit 14. On screen — Кіно і телебачення','Unit 15. Digital life — Цифрове життя','Unit 16. Amazing science — Дивовижна наука','Unit 17. Talented — Таланти','Unit 18. The world of work — Світ професій','Unit 19. The written word — Книжки і письмо','Unit 20. Seeing is believing — Побачити — значить повірити'],
+v:["personality|характер;confident|упевнений;shy|сором’язливий;generous|щедрий;honest|чесний;patient|терплячий", "trend|тренд;style|стиль;designer|дизайнер;second-hand|вживаний;outfit|вбрання;suit|пасувати (про одяг)", "routine|розпорядок;habit|звичка;lifestyle|спосіб життя;commute|дорога на навчання або роботу;chores|хатні справи;balance|баланс", "champion|чемпіон;trophy|кубок;medal|медаль;train|тренуватися;athlete|спортсмен;record|рекорд", "crime|злочин;thief|злодій;steal|красти;witness|свідок;arrest|заарештовувати;evidence|докази", "resident|мешканець;facilities|інфраструктура;public transport|громадський транспорт;lively|жвавий;rush hour|година пік;district|район", "relationship|стосунки;argue|сперечатися;apologise|вибачатися;trust|довіряти;get on well|добре ладнати;fall out|посваритися", "destination|місце призначення;book|бронювати;accommodation|житло;check in|реєструватися;journey|поїздка;passport|паспорт", "shopping centre|торговельний центр;refund|повернення грошей;discount|знижка;try on|приміряти;queue|черга;brand|бренд", "taste|смак; куштувати;sweet|солодкий;sour|кислий;bitter|гіркий;salty|солоний;dish|страва", "wellbeing|добробут;medicine|ліки;disease|хвороба;treatment|лікування;prevent|запобігати;balanced diet|збалансоване харчування", "habitat|середовище існування;species|вид;endangered|зникаючий;protect|захищати;survive|виживати;extinct|вимерлий", "anxious|тривожний;delighted|захоплений;disappointed|розчарований;embarrassed|збентежений;jealous|заздрісний;relieved|той, хто відчув полегшення", "audience|глядачі;review|рецензія;episode|серія;viewer|глядач;streaming|стримінг;reality show|реаліті-шоу", "social media|соцмережі;device|пристрій;upload|завантажувати;privacy|конфіденційність;addicted|залежний;screen time|час біля екрана", "experiment|експеримент;discovery|відкриття;scientist|науковець;laboratory|лабораторія;research|дослідження;prove|доводити", "talent|талант;skill|навичка;gifted|обдарований;perform|виступати;practise|практикуватися;audition|прослуховування", "career|кар’єра;employee|працівник;employer|роботодавець;salary|зарплата;apply|подавати заяву;interview|співбесіда", "poem|вірш;article|стаття;blog|блог;novel|роман;publish|публікувати;spelling|правопис", "illusion|ілюзія;trick|трюк;magician|фокусник;fake|підробка;believe|вірити;truth|правда"],
+
+r:[['Passive Voice','be + третя форма: важлива дія, а не виконавець.','The telephone was invented by Bell. English is spoken here.'],['Present Perfect Continuous','have/has been + -ing: триває досі. since — з, for — протягом.','I have been waiting for an hour.'],['Умовні речення 0 і 1 типу','0: факти (If + Present, Present). 1: реальне майбутнє (If + Present, will).','If you heat ice, it melts. If it rains, we will stay at home.'],['Непряма мова','Час зсувається в минуле: is → was, will → would.','He said that he was tired.']],
+w:'invention|винахід;discover|відкривати (науково);scientist|науковець;gallery|галерея;exhibition|виставка;journalist|журналіст;famous|знаменитий;protect|захищати;species|вид (тварин);endangered|зникаючий;since|з (певного часу);achievement|досягнення',
+q:[['The telephone ___ by Bell.','invented|was invented|is inventing','was invented'],['I ___ waiting for an hour.','have been|has been|am','have been'],['If it rains, we ___ at home.','stay|will stay|stayed','will stay'],['He said that he ___ tired.','is|was|were','was'],['If you heat ice, it ___.','melts|will melted|melted','melts']]},
+{l:'A2+–B1',b:'Prepare 9',t:['Unit 1. Going shopping — Покупки','Unit 2. Best friends forever — Друзі','Unit 3. Fun and games — Ігри та розваги','Unit 4. Extreme weather — Екстремальна погода','Unit 5. You made it! — Досягнення','Unit 6. Take care of yourself — Здоров’я','Unit 7. Sound check — Музика','Unit 8. Amazing architecture — Архітектура','Unit 9. The future is now — Майбутнє вже тут','Unit 10. Animals in danger — Тварини в небезпеці','Unit 11. Off to school — Школа','Unit 12. Getting around — Транспорт','Unit 13. #NoFilter — Соцмережі й фото','Unit 14. Let\'s cook! — Готуємо!','Unit 15. City or country? — Місто чи село?','Unit 16. Lights, camera, action! — Кіно','Unit 17. Getting the message — Спілкування','Unit 18. We love celebs! — Знаменитості','Unit 19. The world of work — Світ професій','Unit 20. Making plans — Плани на майбутнє'],
+v:["bargain|вигідна покупка;receipt|чек;exchange|обміняти;cash|готівка;online shopping|онлайн-покупки;delivery|доставка", "loyal|вірний;reliable|надійний;support|підтримувати;secret|секрет;make friends|подружитися;keep in touch|підтримувати зв’язок", "video game|відеогра;level|рівень;puzzle|головоломка;quiz|вікторина;competitive|змагальний;cheat|шахраювати", "hurricane|ураган;flood|повінь;drought|посуха;heatwave|спека;lightning|блискавка;forecast|прогноз", "achievement|досягнення;goal|мета;effort|зусилля;proud|гордий;succeed|досягти успіху;overcome|подолати", "injury|травма;sore throat|біль у горлі;temperature|температура;rest|відпочинок;stress|стрес;recover|одужувати", "lyrics|слова пісні;album|альбом;gig|концерт;musician|музикант;rhythm|ритм;record|записувати", "building|будівля;architect|архітектор;tower|вежа;design|проєкт;modern|сучасний;historic|історичний", "artificial intelligence|штучний інтелект;virtual reality|віртуальна реальність;drone|дрон;invention|винахід;smart home|розумний дім;develop|розробляти", "wildlife|дика природа;endangered|зникаючий;hunting|полювання;poaching|браконьєрство;reserve|заповідник;conservation|охорона природи", "term|чверть, семестр;revise|повторювати;pass an exam|скласти іспит;fail|провалити;timetable|розклад;subject|предмет", "vehicle|транспортний засіб;passenger|пасажир;tram|трамвай;underground|метро;cycle lane|велодоріжка;delay|затримка", "selfie|селфі;filter|фільтр;follower|підписник;like|лайк;influencer|інфлюенсер;real|справжній", "ingredients|інгредієнти;bake|пекти;chop|нарізати;mix|змішувати;oven|духовка;vegetarian|вегетаріанський", "countryside|сільська місцевість;village|село;peaceful|спокійний;fresh air|свіже повітря;crowded|переповнений;convenient|зручний", "film set|знімальний майданчик;director|режисер;cast|акторський склад;script|сценарій;trailer|трейлер;premiere|прем’єра", "message|повідомлення;text|писати повідомлення;reply|відповідати;communicate|спілкуватися;body language|мова тіла;misunderstand|неправильно зрозуміти", "celebrity|знаменитість;fan|шанувальник;famous|відомий;fame|слава;autograph|автограф;paparazzi|папараці", "part-time|неповний робочий день;full-time|повний робочий день;qualification|кваліфікація;experience|досвід роботи;colleague|колега;responsible|відповідальний", "plan|план;intend|мати намір;arrange|домовлятися;decide|вирішувати;be going to|збиратися;hope|сподіватися"],
+
+r:[['Умовні речення 2 типу','Нереальне зараз: If + Past Simple, would + дієслово. З to be — were для всіх осіб.','If I were rich, I would travel.'],['Past Perfect','had + третя форма: дія раніше за іншу в минулому.','When we arrived, the film had started.'],['Непрямі запитання і прохання','Прямий порядок слів; прохання — to + дієслово.','She asked me where I lived. He told me to sit down.'],['Герундій чи інфінітив','Після enjoy, finish, avoid — -ing; після decide, want, hope — to.','I enjoy reading. He decided to become a doctor.']],
+w:'career|кар’єра;salary|зарплата;skills|навички;device|пристрій;relationship|стосунки;trust|довіра;sightseeing|огляд пам’яток;accommodation|житло;poverty|бідність;volunteer|волонтер;enjoy doing|любити щось робити;decide to|вирішити (зробити)',
+q:[['If I ___ rich, I would travel.','am|were|will be','were'],['When we arrived, the film ___ started.','has|had|have','had'],['She asked me where I ___.','live|lived|do live','lived'],['I enjoy ___.','read|reading|to read','reading'],['He decided ___ a doctor.','become|becoming|to become','to become']]},
+{l:'B1+',k:1,t:['Зовнішність і характер','Сім’я і друзі','Стосунки між поколіннями','Молодіжна культура','Здоров’я і спорт','Харчування','Покупки й мода','Вільний час і хобі','Подорожі','Транспорт','Місто і село','Природа і погода','Школа й освіта','Наука і винаходи','Технології та інтернет','Засоби масової інформації','Мистецтво і музика','Кіно і театр','Література','Україна та англомовні країни'],
+v:["appearance|зовнішність;slim|стрункий;curly|кучерявий;ambitious|амбітний;stubborn|упертий;sensible|розсудливий", "sibling|брат або сестра;upbringing|виховання;close|близький;acquaintance|знайомий;reunion|зустріч;household|сім’я, господарство", "generation|покоління;generation gap|розрив поколінь;respect|повага;elderly|літній;conflict|конфлікт;understanding|розуміння", "youth|молодь;subculture|субкультура;peer pressure|тиск однолітків;trend|тренд;slang|сленг;identity|самобутність", "fitness|фізична форма;workout|тренування;endurance|витривалість;injury|травма;competitive|змагальний;tournament|турнір", "nutrition|харчування;protein|білок;calories|калорії;processed food|оброблені продукти;organic|органічний;portion|порція", "consumer|споживач;advertising|реклама;afford|дозволити собі;fast fashion|швидка мода;sustainable|екологічний;label|ярлик, бренд", "leisure|дозвілля;pastime|заняття, хобі;volunteer|волонтерити;photography|фотографія;gaming|відеоігри;take up|почати займатися", "itinerary|маршрут;backpacking|подорож із рюкзаком;landmark|пам’ятка;customs|митниця;currency|валюта;jet lag|зміна часових поясів", "commuter|пасажир (щоденний);fare|плата за проїзд;congestion|затори;carbon footprint|вуглецевий слід;electric car|електромобіль;timetable|розклад", "urban|міський;rural|сільський;infrastructure|інфраструктура;community|громада;cost of living|вартість життя;overcrowded|перенаселений", "environment|довкілля;climate change|зміна клімату;temperature|температура;flood|повінь;renewable|відновлюваний;ecosystem|екосистема", "curriculum|програма;compulsory|обов’язковий;optional|за вибором;assessment|оцінювання;graduate|випускник;tuition|навчання", "invention|винахід;breakthrough|прорив;hypothesis|гіпотеза;laboratory|лабораторія;patent|патент;innovation|інновація", "software|програми;hardware|обладнання;cybersecurity|кібербезпека;data|дані;algorithm|алгоритм;browse|переглядати", "media|ЗМІ;headline|заголовок;journalist|журналіст;broadcast|трансляція;fake news|фейкові новини;source|джерело", "masterpiece|шедевр;exhibition|виставка;sculpture|скульптура;portrait|портрет;composer|композитор;performance|виступ", "stage|сцена;play|п’єса;rehearsal|репетиція;box office|касові збори;sequel|продовження;critic|критик", "literature|література;genre|жанр;plot|сюжет;protagonist|головний герой;bestseller|бестселер;translation|переклад", "capital|столиця;population|населення;tradition|традиція;heritage|спадщина;official language|офіційна мова;independence|незалежність"],
+
+r:[['Усі часи: огляд','Simple — факт, Continuous — процес, Perfect — результат до моменту, Perfect Continuous — тривалість до моменту.','By next year I will have finished school.'],['Умовні речення 3 типу і змішані','Нереальне минуле: If + Past Perfect, would have + третя форма.','If I had studied, I would have passed the exam.'],['Модальні з перфектом','must have done — напевно зробив; can\'t have done — не може бути; should have done — варто було б.','He must have been ill — he looks pale.'],['Підрядні означальні речення','who — люди, which — речі, that — обидва, whose — чий.','The man whose car was stolen called the police.']],
+w:'tuition|навчання;degree|науковий ступінь;research|дослідження;performance|виступ, вистава;audience|глядачі;lifestyle|спосіб життя;society|суспільство;influence|вплив;reliable|надійний;resources|ресурси;sustainable|сталий, екологічний;experiment|експеримент',
+q:[['If I had studied, I ___ the exam.','would pass|would have passed|will pass','would have passed'],['He ___ been ill — he looks pale.','must have|must|should','must have'],['The man ___ car was stolen called the police.','who|whose|which','whose'],['By next year I ___ school.','will finish|will have finished|finish','will have finished'],['She ___ English for five years now.','learns|has been learning|learned','has been learning']]},
+{l:'B2',k:1,t:['Особистість і цінності','Стосунки і спілкування','Права людини','Молодь у суспільстві','Здоровий спосіб життя','Екологія і глобальні проблеми','Глобалізація','Економіка і гроші','Вибір професії','Вища освіта','Світ роботи','Наука і етика','Цифровий світ','Медіа і критичне мислення','Культура і традиції','Мистецтво','Подорожі й туризм','Місто майбутнього','Мої плани на майбутнє','Підготовка до випускного іспиту'],
+v:["values|цінності;integrity|чесність;self-esteem|самооцінка;empathy|співчуття;responsibility|відповідальність;principle|принцип", "communication|спілкування;compromise|компроміс;conflict resolution|розв’язання конфліктів;tolerance|толерантність;mutual|взаємний;negotiate|домовлятися", "human rights|права людини;freedom|свобода;equality|рівність;discrimination|дискримінація;justice|справедливість;protest|протест", "citizen|громадянин;vote|голосувати;volunteering|волонтерство;independence|незалежність;opportunity|можливість;contribute|робити внесок", "wellbeing|добробут;mental health|психічне здоров’я;addiction|залежність;prevention|профілактика;sedentary|сидячий;balanced|збалансований", "global warming|глобальне потепління;deforestation|вирубування лісів;emissions|викиди;waste|відходи;poverty|бідність;sustainability|сталий розвиток", "globalisation|глобалізація;multinational|транснаціональний;trade|торгівля;migration|міграція;diversity|різноманіття;impact|вплив", "economy|економіка;income|дохід;budget|бюджет;loan|кредит;invest|інвестувати;unemployment|безробіття", "vocation|покликання;career path|кар’єрний шлях;aptitude|здібність;prospects|перспективи;internship|стажування;ambition|прагнення", "university|університет;degree|ступінь;scholarship|стипендія;faculty|факультет;apply|вступати;admission|вступ", "workplace|робоче місце;promotion|підвищення;resign|звільнятися;deadline|кінцевий термін;teamwork|командна робота;remote work|віддалена робота", "ethics|етика;genetic|генетичний;cloning|клонування;artificial intelligence|штучний інтелект;controversial|суперечливий;consequence|наслідок", "digital|цифровий;online identity|онлайн-особистість;cyberbullying|кібербулінг;data protection|захист даних;platform|платформа;connectivity|зв’язок", "bias|упередженість;evidence|докази;reliable|надійний;misinformation|дезінформація;fact-check|перевіряти факти;opinion|думка", "custom|звичай;celebration|святкування;heritage|спадщина;ritual|ритуал;national identity|національна ідентичність;folk|народний", "contemporary art|сучасне мистецтво;gallery|галерея;installation|інсталяція;inspiration|натхнення;creative|творчий;abstract|абстрактний", "tourism|туризм;ecotourism|екотуризм;destination|напрямок;accommodation|житло;cultural exchange|культурний обмін;overtourism|надмірний туризм", "smart city|розумне місто;green space|зелена зона;public transport|громадський транспорт;housing|житло;renewable energy|відновлювана енергія;pedestrian|пішохід", "goal|мета;gap year|рік перерви;long-term|довгостроковий;achieve|досягати;independent|самостійний;dream|мрія", "preparation|підготовка;essay|есе;however|однак;therefore|тому;moreover|крім того;in conclusion|на завершення"],
+
+r:[['I wish / If only','Жаль щодо теперішнього — Past Simple; щодо минулого — Past Perfect.','I wish I had more time. If only I hadn\'t said that!'],['Інверсія','Після never, rarely, not only на початку — порядок як у запитанні.','Never have I seen such a beautiful view.'],['Complex Object','want / expect / would like + хтось + to + дієслово.','I want you to help me.'],['Есе-думка','Вступ і думка → 2–3 аргументи з прикладами → контраргумент → висновок. Зв’язки: however, therefore, moreover.','However, I disagree with this idea.']],
+w:'graduate|випускник;opportunity|можливість;globalisation|глобалізація;ethics|етика;rights|права;equality|рівність;unemployment|безробіття;income|дохід;evidence|докази;bias|упередженість;therefore|тому;however|однак',
+q:[['I wish I ___ more time.','have|had|will have','had'],['Never ___ such a beautiful view.','I have seen|have I seen|I saw','have I seen'],['I want you ___ me.','help|to help|helping','to help'],['Жаль щодо минулого: If only I ___ that!','didn\'t say|hadn\'t said|don\'t say','hadn\'t said'],['___, I disagree with this idea.','However|Because|Although','However']]}
+];
+const GR={"tobe": {"n": "Дієслово to be (am / is / are)", "d": "Дієслово «бути». В українській його часто пропускають («Я учень»), в англійській — ніколи: I am a pupil.", "f": [["+", "I am; he / she / it is; we / you / they are", "I am ten. She is my sister."], ["−", "am not, isn't, aren't", "He isn't at home."], ["?", "Am I…? Is he…? Are you…?", "Are you happy? — Yes, I am."]], "u": ["Ім’я, вік, професія: I'm Tom. I'm eleven.", "Де знаходиться: The cat is in the box.", "Опис: It is big."], "s": "", "x": ["Скорочення: I'm, you're, he's, she's, it's, we're, they're.", "Короткі відповіді: Yes, I am. / No, I'm not. Yes, she is. / No, she isn't."], "m": [["I ten.", "I am ten."], ["She are my friend.", "She is my friend."]], "q": [["They ___ at school.", "am|is|are", "are"], ["___ he your brother?", "Am|Is|Are", "Is"], ["I ___ not tired.", "am|is|are", "am"], ["We ___ friends.", "is|are|am", "are"]]}, "thisis": {"n": "This / that / these / those і It is", "d": "Вказівні слова: показуємо предмети поруч і далеко.", "f": [["Один, поруч", "This is…", "This is my bag."], ["Один, далеко", "That is…", "That is a bird."], ["Багато, поруч", "These are…", "These are my pens."], ["Багато, далеко", "Those are…", "Those are cars."]], "u": ["It is (It's) — коли описуємо вже названий предмет: This is a cat. It is black.", "Запитання: What is this? — It's a ball. What are these? — They're apples."], "s": "", "x": [], "m": [["This are my books.", "These are my books."], ["What is it? — This is a dog.", "What is it? — It's a dog."]], "q": [["___ are my parents. (поруч)", "This|These|That", "These"], ["___ is a plane in the sky. (далеко)", "This|That|Those", "That"], ["This is a cat. ___ is grey.", "It|This|They", "It"], ["What are these? — ___ are pencils.", "It|They|This", "They"]]}, "a_an": {"n": "Неозначений артикль a / an", "d": "Ставиться перед одним злічуваним предметом, коли говоримо про нього вперше або у значенні «якийсь, один».", "f": [["a", "перед приголосним звуком", "a cat, a book, a university"], ["an", "перед голосним звуком", "an apple, an egg, an hour"]], "u": ["Один предмет: I have a dog.", "Професія: She is a doctor.", "Після There is: There is a pen on the desk."], "s": "", "x": ["Важливий звук, а не літера: a uniform [ju], an hour [aʊ].", "Не ставимо a / an перед множиною та незлічуваними: books, water, milk."], "m": [["a apple", "an apple"], ["an book", "a book"], ["a books", "books"]], "q": [["___ orange", "a|an|—", "an"], ["___ dog", "a|an|—", "a"], ["___ hour", "a|an|—", "an"], ["I like ___ milk.", "a|an|—", "—"]]}, "plural": {"n": "Множина іменників", "d": "Коли предметів більше ніж один, до слова зазвичай додається -s.", "f": [["+s", "більшість слів", "cat → cats, book → books"], ["+es", "після s, ss, sh, ch, x, o", "bus → buses, box → boxes, potato → potatoes"], ["y → ies", "приголосна + y", "baby → babies (але boy → boys)"], ["f → ves", "багато слів на f / fe", "leaf → leaves, knife → knives"]], "u": ["Один — багато: one cat — two cats."], "s": "", "x": ["Винятки: man → men, woman → women, child → children, foot → feet, tooth → teeth, mouse → mice, sheep → sheep, fish → fish."], "m": [["childs", "children"], ["boxs", "boxes"]], "q": [["box → ?", "boxs|boxes|boxies", "boxes"], ["child → ?", "childs|children|childes", "children"], ["baby → ?", "babys|babies|babyes", "babies"], ["tooth → ?", "tooths|teeth|teeths", "teeth"]]}, "havegot": {"n": "have got / has got", "d": "«У мене є»: володіння, зовнішність, родичі, хвороби.", "f": [["+", "I / you / we / they have got (I've got); he / she / it has got (he's got)", "I've got a bike. She has got blue eyes."], ["−", "haven't got, hasn't got", "He hasn't got a sister."], ["?", "Have you got…? Has she got…?", "Have you got a pet? — Yes, I have."]], "u": ["Речі: I've got a new phone.", "Зовнішність: She has got long hair.", "Сім’я: I've got two brothers.", "Хвороба: I've got a cold."], "s": "", "x": ["В американському варіанті частіше: I have a bike. Do you have a bike?"], "m": [["She have got a cat.", "She has got a cat."], ["Have you got a pen? — Yes, I got.", "Have you got a pen? — Yes, I have."]], "q": [["He ___ got a new bike.", "have|has|is", "has"], ["___ you got a pet?", "Have|Has|Do", "Have"], ["They ___ got a car.", "haven't|hasn't|don't", "haven't"], ["Has she got a brother? — Yes, she ___.", "has|have|got", "has"]]}, "can": {"n": "Модальне дієслово can / can't", "d": "Уміння, можливість, прохання і дозвіл.", "f": [["+", "can + дієслово", "I can swim."], ["−", "can't (cannot) + дієслово", "Penguins can't fly."], ["?", "Can + підмет + дієслово?", "Can you ride a bike? — Yes, I can."]], "u": ["Уміння: She can play the piano.", "Прохання: Can you help me?", "Дозвіл: Can I go out? — Yes, you can."], "s": "", "x": ["can однакове для всіх осіб: he can (не cans).", "Після can немає to: I can swim (не to swim).", "Минулий час: could — I could read at five."], "m": [["He cans swim.", "He can swim."], ["I can to dance.", "I can dance."]], "q": [["She ___ speak English.", "can|cans|can to", "can"], ["___ you play chess?", "Can|Do|Are", "Can"], ["Fish ___ walk.", "can't|don't can|isn't", "can't"], ["When I was five, I ___ read.", "can|could|cans", "could"]]}, "thereis": {"n": "There is / There are", "d": "«Є, знаходиться» — повідомляємо, що щось десь є.", "f": [["+", "There is + один предмет або незлічуване; There are + багато", "There is a lamp. There are two beds."], ["−", "There isn't, There aren't", "There isn't any milk. There aren't any chairs."], ["?", "Is there…? Are there…?", "Is there a park? — Yes, there is."]], "u": ["Опис кімнати, міста, картинки: There is a sofa in the living room."], "s": "", "x": ["Перекладаємо з кінця: There is a cat on the sofa. — На дивані (є) кішка.", "Якщо предметів кілька, дивимося на перший: There is a pen and two books."], "m": [["There are a book.", "There is a book."], ["In my room is a bed.", "There is a bed in my room."]], "q": [["There ___ three windows.", "is|are|be", "are"], ["There ___ a big tree in the garden.", "is|are|am", "is"], ["___ there any shops?", "Is|Are|Do", "Are"], ["There ___ any milk.", "isn't|aren't|not", "isn't"]]}, "prep": {"n": "Прийменники місця", "d": "Відповідають на запитання Where? — де?", "f": [["in", "в, всередині", "in the box, in the room"], ["on", "на (поверхні)", "on the table, on the wall"], ["under", "під", "under the bed"], ["next to / near", "поруч / біля", "next to the door"], ["behind / in front of", "за / перед", "behind the house"], ["between", "між", "between the chairs"]], "u": ["Where is the cat? — It's under the table."], "s": "", "x": ["Запам’ятайте: in the city, in the street, at home, at school, on the bus."], "m": [["The picture is in the wall.", "The picture is on the wall."]], "q": [["The book is ___ the bag. (всередині)", "in|on|under", "in"], ["The lamp is ___ the table. (на)", "in|on|under", "on"], ["The ball is ___ the chair and the sofa.", "between|behind|next", "between"], ["I'm ___ home.", "in|at|on", "at"]]}, "ps": {"n": "Present Simple", "d": "Теперішній простий час: звичайні, регулярні дії, факти, розклади.", "f": [["+", "I / you / we / they work; he / she / it works", "She plays tennis every Sunday."], ["−", "don't / doesn't + дієслово", "He doesn't like milk."], ["?", "Do / Does + підмет + дієслово?", "Do you live here? Does she speak French?"]], "u": ["Звички та регулярні дії: I get up at 7.", "Факти: Water boils at 100 °C.", "Розклади: The train leaves at 9.", "Почуття і стани: I like pizza. I know him."], "s": "always, usually, often, sometimes, never, every day / week, on Mondays, at weekends", "x": ["Закінчення -s: works; -es після s, sh, ch, x, o: watches, goes; приголосна + y → -ies: studies; have → has.", "У запереченні й запитанні -s переходить у does: She doesn't play (не doesn't plays).", "Прислівники частотності стоять перед дієсловом, але після to be: I often read. She is always late."], "m": [["He play football.", "He plays football."], ["Does she likes tea?", "Does she like tea?"], ["I am go to school every day.", "I go to school every day."]], "q": [["She ___ to school by bus.", "go|goes|going", "goes"], ["___ they live in Kyiv?", "Do|Does|Are", "Do"], ["He ___ like fish.", "don't|doesn't|isn't", "doesn't"], ["Water ___ at 100 degrees.", "boil|boils|is boiling", "boils"]]}, "pc": {"n": "Present Continuous", "d": "Дія відбувається просто зараз або в поточний період; також домовленості на найближче майбутнє.", "f": [["+", "am / is / are + дієслово-ing", "I am reading. They are playing."], ["−", "am not / isn't / aren't + -ing", "She isn't sleeping."], ["?", "Am / Is / Are + підмет + -ing?", "Are you listening? — Yes, I am."]], "u": ["Зараз: Look! It's raining.", "Тимчасово, у цей період: I'm learning French this year.", "Домовленості на майбутнє: We're meeting Tom tomorrow."], "s": "now, right now, at the moment, today, this week, Look!, Listen!", "x": ["Правопис: make → making, swim → swimming, lie → lying.", "Дієслова стану зазвичай не вживаються в Continuous: like, love, want, know, understand, believe, need — I want (не I'm wanting)."], "m": [["She reading now.", "She is reading now."], ["I'm knowing the answer.", "I know the answer."]], "q": [["Look! The baby ___.", "sleeps|is sleeping|sleep", "is sleeping"], ["They ___ football at the moment.", "play|are playing|plays", "are playing"], ["I ___ the answer.", "know|am knowing|knowing", "know"], ["___ you watching TV now?", "Do|Are|Is", "Are"]]}, "poss": {"n": "Присвійний відмінок 's і присвійні займенники", "d": "Відповідають на запитання Whose? — чий?", "f": [["Один власник", "+ 's", "Tom's bag, my mum's car"], ["Багато власників (на -s)", "+ '", "my parents' house, the girls' room"], ["Неправильна множина", "+ 's", "children's toys, men's shoes"]], "u": ["Whose bag is this? — It's Ann's.", "my, your, his, her, its, our, their + іменник; mine, yours, his, hers, ours, theirs — без іменника: It's my book. — It's mine."], "s": "", "x": ["it's = it is; its = його / її (про предмет або тварину): The dog wagged its tail."], "m": [["the bag of Tom", "Tom's bag"], ["This is my sister room.", "This is my sister's room."]], "q": [["This is ___ bike. (Kate)", "Kate|Kate's|Kates'", "Kate's"], ["My ___ room is big. (два брати)", "brother's|brothers'|brothers", "brothers'"], ["Is this pen yours? — Yes, it's ___.", "my|mine|me", "mine"], ["The cat is eating ___ food.", "it's|its|it", "its"]]}, "time": {"n": "Час за годинником", "d": "Як запитати і сказати, котра година.", "f": [["Рівно", "It's … o'clock", "It's five o'clock (5:00)."], ["Хвилини після", "… past …", "It's ten past three (3:10)."], ["Чверть, половина", "quarter past, half past", "It's quarter past two (2:15). It's half past six (6:30)."], ["Хвилини до", "… to …", "It's twenty to four (3:40). It's quarter to nine (8:45)."]], "u": ["What time is it? / What's the time?", "О котрій: at — at seven o'clock, at half past eight."], "s": "", "x": ["a.m. — до полудня, p.m. — після полудня: 9 a.m. — 9 ранку.", "Можна простіше: 3:40 — three forty."], "m": [["It's half to six.", "It's half past five."], ["in 7 o'clock", "at 7 o'clock"]], "q": [["4:30 — It's half past ___.", "four|five|three", "four"], ["7:45 — It's quarter ___ eight.", "past|to|at", "to"], ["2:10 — It's ten ___ two.", "past|to|half", "past"], ["The film starts ___ 6 p.m.", "at|in|on", "at"]]}, "waswere": {"n": "Was / were — to be у минулому часі", "d": "Де був і яким був у минулому.", "f": [["+", "I / he / she / it was; we / you / they were", "I was at home. They were happy."], ["−", "wasn't, weren't", "She wasn't at school yesterday."], ["?", "Was / Were + підмет…?", "Were you tired? — Yes, I was."]], "u": ["Стан і місце в минулому: It was cold yesterday.", "There was / There were — був (було), були: There were many people."], "s": "yesterday, last week / year, ago, in 2020, then", "x": [], "m": [["They was at the party.", "They were at the party."], ["I were ill.", "I was ill."]], "q": [["We ___ in Lviv last summer.", "was|were|are", "were"], ["___ she at school yesterday?", "Was|Were|Did", "Was"], ["I ___ tired yesterday.", "wasn't|weren't|didn't", "wasn't"], ["There ___ many people at the concert.", "was|were|is", "were"]]}, "past": {"n": "Past Simple", "d": "Минулий простий час: завершена дія в минулому, зазвичай відомо, коли вона відбулася.", "f": [["+", "правильні: дієслово + -ed; неправильні: 2-га форма", "I watched TV. We went to the park."], ["−", "didn't + дієслово в початковій формі", "She didn't call me."], ["?", "Did + підмет + дієслово?", "Did you see the film? — Yes, I did."]], "u": ["Завершена дія в минулому: I visited Granny last Sunday.", "Ланцюжок подій: He came home, had dinner and went to bed.", "Звичка в минулому: When I was little, I played with dolls."], "s": "yesterday, last week / month / year, ago (two days ago), in 2019, when I was…, then", "x": ["Правопис -ed: like → liked, stop → stopped, study → studied, play → played.", "Вимова -ed: [t] — worked, [d] — played, [ɪd] — wanted.", "Неправильні дієслова (вивчити!): be — was / were, go — went, have — had, see — saw, do — did, get — got, make — made, come — came, take — took, eat — ate, buy — bought, write — wrote, read — read, give — gave, find — found, think — thought.", "У запереченні й запитанні дієслово в початковій формі: Did you go? (не Did you went?)."], "m": [["I goed to school.", "I went to school."], ["Did you saw him?", "Did you see him?"], ["She didn't went.", "She didn't go."]], "q": [["We ___ to the zoo yesterday.", "go|went|goed", "went"], ["___ you call me last night?", "Did|Do|Was", "Did"], ["He didn't ___ his homework.", "do|did|done", "do"], ["They ___ football two days ago.", "play|played|plaied", "played"]]}, "comp": {"n": "Ступені порівняння прикметників", "d": "Порівнюємо предмети: більший, найбільший.", "f": [["Короткі (1 склад)", "-er, the -est", "tall — taller — the tallest"], ["На -y", "-ier, the -iest", "happy — happier — the happiest"], ["Довгі (2+ склади)", "more, the most", "interesting — more interesting — the most interesting"], ["Винятки", "—", "good — better — the best; bad — worse — the worst; far — farther — the farthest"]], "u": ["Порівняння двох: My dog is bigger than your dog.", "Най- з групи: Kyiv is the biggest city in Ukraine.", "Рівність: as … as — She is as tall as her mum; not as … as — It isn't as cold as yesterday."], "s": "", "x": ["Подвоєння: big — bigger, hot — hotter. На -e: nice — nicer.", "Після вищого ступеня — than: taller than me."], "m": [["more big", "bigger"], ["the most good", "the best"], ["taller that me", "taller than me"]], "q": [["An elephant is ___ than a horse.", "big|bigger|biggest", "bigger"], ["This is the ___ film I've seen.", "good|better|best", "best"], ["Maths is ___ than art for me.", "difficult|more difficult|most difficult", "more difficult"], ["She is as tall ___ her brother.", "as|than|that", "as"]]}, "some": {"n": "some / any, much / many, a lot of", "d": "Слова кількості зі злічуваними й незлічуваними іменниками.", "f": [["some", "ствердження, прохання, пропозиції", "I have some apples. Would you like some tea?"], ["any", "запитання і заперечення", "Have you got any milk? There aren't any eggs."], ["many", "злічувані (множина)", "How many books? not many friends"], ["much", "незлічувані", "How much water? not much time"], ["a lot of", "і те, й інше, у ствердженнях", "a lot of friends, a lot of money"]], "u": ["Злічувані можна порахувати: apple, book, friend. Незлічувані не можна: water, milk, bread, money, time, information."], "s": "", "x": ["a few — кілька (зі злічуваними), a little — трохи (з незлічуваними): a few eggs, a little sugar."], "m": [["How much apples?", "How many apples?"], ["I haven't got some money.", "I haven't got any money."]], "q": [["How ___ water do you drink?", "much|many|any", "much"], ["There aren't ___ chairs.", "some|any|much", "any"], ["I've got ___ good friends.", "much|a lot of|any", "a lot of"], ["Would you like ___ juice?", "some|any|many", "some"]]}, "goingto": {"n": "be going to", "d": "Плани, наміри й прогнози за ознаками.", "f": [["+", "am / is / are going to + дієслово", "I'm going to visit Granny."], ["−", "am not / isn't / aren't going to", "She isn't going to buy it."], ["?", "Am / Is / Are + підмет + going to…?", "Are you going to play?"]], "u": ["Плани (вирішили заздалегідь): We're going to fly to Spain in July.", "Прогноз за ознаками: Look at the clouds! It's going to rain."], "s": "", "x": ["will — рішення в момент мовлення: The phone is ringing. — I'll answer it.", "going to — вирішили заздалегідь: I'm going to study medicine."], "m": [["I going to swim.", "I'm going to swim."], ["She is going to buys a car.", "She is going to buy a car."]], "q": [["I ___ going to watch a film tonight.", "am|is|are", "am"], ["Look at the sky! It ___ rain.", "is going to|will to|goes", "is going to"], ["___ they going to visit us?", "Are|Do|Is", "Are"], ["He's going to ___ a doctor.", "be|is|being", "be"]]}, "will": {"n": "Future Simple (will)", "d": "Майбутній простий час: прогнози, рішення в момент мовлення, обіцянки.", "f": [["+", "will ('ll) + дієслово", "I'll help you."], ["−", "won't (will not) + дієслово", "It won't rain tomorrow."], ["?", "Will + підмет + дієслово?", "Will you come? — Yes, I will."]], "u": ["Передбачення, думка про майбутнє: I think robots will do our homework.", "Рішення в момент мовлення: I'm thirsty. — I'll get you some water.", "Обіцянка, пропозиція: I'll call you. Shall I open the window?"], "s": "tomorrow, next week / year, soon, in the future, in 2050, I think, probably, perhaps", "x": ["Після if і when у значенні майбутнього — Present Simple: If it rains, we will stay home (не If it will rain)."], "m": [["I will to go.", "I will go."], ["If it will rain, …", "If it rains, …"]], "q": [["I think it ___ be sunny tomorrow.", "will|is|does", "will"], ["She ___ come — she's ill.", "won't|willn't|doesn't", "won't"], ["___ you help me?", "Will|Do|Are", "Will"], ["If he ___ late, we'll start without him.", "is|will be|be", "is"]]}, "pp": {"n": "Present Perfect", "d": "Теперішній доконаний час: дія в минулому, але важливий результат зараз; життєвий досвід; дія триває до теперішнього моменту.", "f": [["+", "have / has + 3-тя форма дієслова (V3)", "I have finished. She has lost her key."], ["−", "haven't / hasn't + V3", "We haven't seen this film."], ["?", "Have / Has + підмет + V3?", "Have you ever been to London? — Yes, I have."]], "u": ["Результат зараз: I've lost my key (і зараз не можу увійти).", "Досвід у житті: I've never eaten sushi. Have you ever flown?", "До теперішнього моменту: I've lived here for five years / since 2020."], "s": "already, just, yet, ever, never, recently, so far, this week / year, for, since", "x": ["V3 правильних дієслів = -ed: worked. Неправильні: go — gone, see — seen, do — done, eat — eaten, write — written, be — been, take — taken, make — made.", "been і gone: She has been to Paris (була й повернулася). She has gone to Paris (поїхала і зараз там).", "for — протягом (for two years), since — з певного моменту (since Monday).", "Не можна з точним часом у минулому: не I have seen him yesterday, а I saw him yesterday."], "m": [["I have saw it.", "I have seen it."], ["She have finished.", "She has finished."], ["I have been there last year.", "I was there last year."]], "q": [["I have ___ finished my homework.", "already|yet|ago", "already"], ["She ___ never been to Paris.", "has|have|is", "has"], ["Have you ___ seen a whale?", "ever|never|yet", "ever"], ["We have lived here ___ 2015.", "for|since|from", "since"]]}, "ppps": {"n": "Present Perfect або Past Simple", "d": "Як вибрати між двома часами.", "f": [["Past Simple", "точний час у минулому, усе завершилося", "I saw him yesterday. She lived in Rome in 2010."], ["Present Perfect", "час не вказано, період не завершився або важливий результат", "I have seen this film. I've been busy this week."]], "u": ["Запитання про досвід — Present Perfect, подробиці — Past Simple: Have you ever been to London? — Yes, I have. I went there in 2022.", "Запитання When…? — завжди Past Simple: When did you arrive?"], "s": "Past Simple: yesterday, last…, ago, in 2020, when. Present Perfect: ever, never, already, just, yet, for, since, this week", "x": [], "m": [["When have you arrived?", "When did you arrive?"], ["I have lost my phone yesterday.", "I lost my phone yesterday."]], "q": [["I ___ him two days ago.", "have seen|saw|see", "saw"], ["I ___ my keys. I can't open the door.", "have lost|lost|lose", "have lost"], ["When ___ you buy this?", "did|have|has", "did"], ["She ___ in three countries so far.", "lived|has lived|lives", "has lived"]]}, "pastc": {"n": "Past Continuous", "d": "Минулий тривалий час: дія тривала в певний момент у минулому.", "f": [["+", "was / were + дієслово-ing", "I was reading at 8 p.m."], ["−", "wasn't / weren't + -ing", "They weren't listening."], ["?", "Was / Were + підмет + -ing?", "Were you sleeping? — No, I wasn't."]], "u": ["Процес у момент у минулому: At 7 o'clock yesterday I was having dinner.", "Тривала дія, яку перервали (when + Past Simple): I was walking home when it started to rain.", "Дві дії одночасно (while): While Mum was cooking, Dad was reading.", "Тло розповіді: The sun was shining and birds were singing."], "s": "at 5 o'clock yesterday, at that moment, all day yesterday, while, when", "x": ["when + коротка дія (Past Simple), while + тривала (Past Continuous).", "Дієслова стану (know, like, want) в Continuous не вживаються."], "m": [["I was watch TV.", "I was watching TV."], ["They was playing.", "They were playing."]], "q": [["At 8 p.m. yesterday I ___ TV.", "watched|was watching|were watching", "was watching"], ["While I was sleeping, the phone ___.", "rang|was ringing|rings", "rang"], ["They ___ playing football when it started to rain.", "was|were|did", "were"], ["What ___ you doing at 6 o'clock?", "was|were|did", "were"]]}, "usedto": {"n": "used to", "d": "Звички та стани в минулому, яких зараз уже немає.", "f": [["+", "used to + дієслово", "I used to play the piano."], ["−", "didn't use to + дієслово", "She didn't use to like coffee."], ["?", "Did + підмет + use to…?", "Did you use to have long hair?"]], "u": ["Раніше було, а тепер ні: We used to live in a village (а тепер живемо в місті)."], "s": "", "x": ["Не плутайте: be used to + -ing — звикнути до чогось: I'm used to getting up early.", "Для теперішнього used to немає: I usually walk (не I use to walk)."], "m": [["I use to play.", "I used to play."], ["Did you used to…?", "Did you use to…?"]], "q": [["I ___ to have a dog, but it died.", "used|use|was", "used"], ["She didn't ___ to like vegetables.", "use|used|using", "use"], ["___ you use to live here?", "Did|Do|Were", "Did"], ["My dad ___ smoke, but he stopped.", "used to|use to|is used to", "used to"]]}, "articles": {"n": "Артиклі a / an, the і нульовий артикль", "d": "Коли ставити a, коли the, а коли нічого.", "f": [["a / an", "один із багатьох, згадуємо вперше", "I saw a cat."], ["the", "відомий, уже згаданий, єдиний у своєму роді", "The cat was black. The Sun, the Moon"], ["—", "множина й незлічувані в загальному значенні, імена, більшість країн, мови", "Cats are cute. I like music. Ukraine, English"]], "u": ["the: the sea, the world, the cinema, the guitar (інструменти), the UK, the USA, the Dnipro (річки), the first, the best.", "Без артикля: at school, at home, by bus, in bed, have breakfast, play football."], "s": "", "x": [], "m": [["The life is beautiful.", "Life is beautiful."], ["I play a piano.", "I play the piano."], ["Sun is hot.", "The Sun is hot."]], "q": [["___ Moon goes round the Earth.", "The|A|—", "The"], ["I've got ___ idea!", "a|an|the", "an"], ["She plays ___ guitar very well.", "a|the|—", "the"], ["I love ___ music.", "the|a|—", "—"]]}, "passive": {"n": "Passive Voice — пасивний стан", "d": "Важливо, що відбувається з предметом, а не хто це робить.", "f": [["Present Simple", "am / is / are + V3", "English is spoken all over the world."], ["Past Simple", "was / were + V3", "The bridge was built in 1900."], ["Future Simple", "will be + V3", "The results will be announced tomorrow."], ["Present Perfect", "have / has been + V3", "My bike has been stolen!"], ["−", "isn't / wasn't + V3", "It wasn't made in China."], ["?", "Is / Was + підмет + V3?", "When was it invented?"]], "u": ["Виконавець невідомий або неважливий: My phone was stolen.", "Новини, наука, інструкції: The rice is boiled for 10 minutes."], "s": "", "x": ["Виконавець — з by: Hamlet was written by Shakespeare.", "З модальними: must be done, can be seen."], "m": [["The house built in 1990.", "The house was built in 1990."], ["It was wrote by…", "It was written by…"]], "q": [["This book ___ by Ivan Franko.", "wrote|was written|is writing", "was written"], ["Cheese ___ from milk.", "is made|makes|made", "is made"], ["The letter will ___ tomorrow.", "be sent|sent|send", "be sent"], ["My bike ___ stolen!", "has been|have been|was been", "has been"]]}, "ppc": {"n": "Present Perfect Continuous", "d": "Дія почалася в минулому і триває досі; важлива тривалість.", "f": [["+", "have / has been + -ing", "I've been waiting for an hour."], ["−", "haven't / hasn't been + -ing", "She hasn't been sleeping well."], ["?", "Have / Has + підмет + been + -ing?", "How long have you been learning English?"]], "u": ["Триває досі: I've been learning English for six years.", "Нещодавня тривала дія з видимим результатом: You're wet! — I've been running."], "s": "for, since, how long, all day, lately, recently", "x": ["Present Perfect — результат (I've written two letters), Perfect Continuous — процес (I've been writing letters all morning).", "Дієслова стану — тільки Present Perfect: I've known him for years."], "m": [["I am waiting for an hour.", "I have been waiting for an hour."], ["I've been knowing her for years.", "I've known her for years."]], "q": [["I ___ waiting for you for 20 minutes.", "have been|am|was", "have been"], ["How long ___ she been working here?", "has|have|is", "has"], ["They have been playing ___ two hours.", "for|since|during", "for"], ["I ___ him since childhood.", "have known|have been knowing|know", "have known"]]}, "cond01": {"n": "Умовні речення 0 і 1 типу", "d": "Факти й реальні ситуації в майбутньому.", "f": [["Тип 0", "If + Present Simple, Present Simple", "If you heat ice, it melts."], ["Тип 1", "If + Present Simple, will + дієслово", "If it rains, we will stay at home."]], "u": ["Тип 0 — завжди правдиве: факти й закони природи.", "Тип 1 — реальна ситуація в майбутньому: If you study, you'll pass the exam."], "s": "", "x": ["У частині з if не буває will: If he comes (не If he will come).", "Замість if: when, unless (= if not), as soon as: Unless you hurry, you'll be late.", "Частини можна поміняти місцями; кома потрібна, якщо if стоїть на початку."], "m": [["If it will rain, …", "If it rains, …"], ["If you will study, you pass.", "If you study, you will pass."]], "q": [["If you mix red and white, you ___ pink.", "get|will got|got", "get"], ["If it ___ tomorrow, we'll go to the beach.", "is sunny|will be sunny|was sunny", "is sunny"], ["We'll miss the bus ___ we hurry.", "unless|if|when", "unless"], ["If she studies hard, she ___ the test.", "passes|will pass|passed", "will pass"]]}, "reported": {"n": "Непряма мова", "d": "Переказуємо чужі слова, запитання і прохання.", "f": [["Твердження", "said (that) + зсув часу", "«I am tired.» → He said (that) he was tired."], ["Запитання так / ні", "asked if / whether + прямий порядок слів", "«Do you like tea?» → She asked if I liked tea."], ["Запитання з wh-", "asked + питальне слово + прямий порядок", "«Where do you live?» → She asked where I lived."], ["Прохання, наказ", "told / asked + (not) to + дієслово", "«Sit down.» → He told me to sit down."]], "u": ["Зсув часів: Present Simple → Past Simple, Present Continuous → Past Continuous, Past Simple і Present Perfect → Past Perfect, will → would, can → could."], "s": "", "x": ["Слова часу і місця: now → then, today → that day, tomorrow → the next day, yesterday → the day before, here → there, this → that.", "said — без додатка (He said that…), told — з додатком (He told me that…)."], "m": [["She asked where did I live.", "She asked where I lived."], ["He said me that…", "He told me that… / He said that…"]], "q": [["«I'm hungry.» → He said he ___ hungry.", "is|was|were", "was"], ["«Where do you live?» → She asked where I ___.", "live|lived|did live", "lived"], ["«Close the door.» → She told me ___ the door.", "close|to close|closing", "to close"], ["«Do you like pizza?» → He asked ___ I liked pizza.", "if|that|what", "if"]]}, "cond2": {"n": "Умовні речення 2 типу", "d": "Нереальна або малоймовірна ситуація зараз чи в майбутньому.", "f": [["Тип 2", "If + Past Simple, would + дієслово", "If I had wings, I would fly."]], "u": ["Мрії та нереальне: If I were rich, I would travel the world.", "Порада: If I were you, I would apologise."], "s": "", "x": ["were для всіх осіб: If I were, if he were (у розмовній мові допускається was).", "Замість would можна could, might: If I had time, I could help you."], "m": [["If I would have money, …", "If I had money, …"], ["If I am you, …", "If I were you, …"]], "q": [["If I ___ a million dollars, I'd buy a house.", "have|had|would have", "had"], ["If I were you, I ___ tell her.", "will|would|am", "would"], ["If he ___ taller, he'd play basketball.", "is|were|will be", "were"], ["What would you do if you ___ a ghost?", "see|saw|will see", "saw"]]}, "pastperf": {"n": "Past Perfect", "d": "Дія відбулася раніше за іншу дію в минулому.", "f": [["+", "had + V3", "When I arrived, the film had started."], ["−", "hadn't + V3", "I hadn't seen her before."], ["?", "Had + підмет + V3?", "Had you finished before he came?"]], "u": ["Що було раніше: She had already left when I called."], "s": "already, just, before, after, by the time, never … before", "x": ["Спочатку Past Perfect, потім Past Simple: After he had eaten, he went out."], "m": [["When I came, she already left.", "When I came, she had already left."]], "q": [["When we got to the station, the train ___.", "left|had left|has left", "had left"], ["I ___ never seen snow before I went to Norway.", "have|had|was", "had"], ["After she ___ her homework, she went out.", "had done|has done|did done", "had done"], ["By the time he arrived, we ___ dinner.", "had finished|finished|have finished", "had finished"]]}, "gerund": {"n": "Герундій (-ing) чи інфінітив (to)", "d": "Яка форма дієслова йде після іншого дієслова.", "f": [["-ing", "після enjoy, like, love, hate, finish, avoid, mind, keep, stop, spend time і після прийменників", "I enjoy reading. I'm good at drawing."], ["to + дієслово", "після want, decide, hope, plan, agree, learn, promise, would like і після прикметників", "I decided to stay. It's easy to learn."], ["без to", "після модальних дієслів, make, let", "You can go. Mum let me stay."]], "u": ["Герундій як підмет: Swimming is good for you."], "s": "", "x": ["Значення змінюється: stop doing — перестати робити, stop to do — зупинитися, щоб зробити; remember doing — пам’ятати, що робив, remember to do — не забути зробити."], "m": [["I enjoy to swim.", "I enjoy swimming."], ["I want going.", "I want to go."]], "q": [["I enjoy ___ to music.", "listen|listening|to listen", "listening"], ["We decided ___ a taxi.", "take|taking|to take", "to take"], ["She's good at ___.", "dance|dancing|to dance", "dancing"], ["He stopped ___ — he doesn't smoke now.", "smoking|to smoke|smoke", "smoking"]]}, "tenses": {"n": "Усі часи: огляд", "d": "Simple — факт, Continuous — процес, Perfect — результат до моменту, Perfect Continuous — тривалість до моменту.", "f": [["Present Simple", "V / V-s", "I play every day."], ["Present Continuous", "am / is / are + V-ing", "I am playing now."], ["Present Perfect", "have / has + V3", "I have played today."], ["Present Perfect Continuous", "have / has been + V-ing", "I have been playing for an hour."], ["Past Simple", "V-ed / V2", "I played yesterday."], ["Past Continuous", "was / were + V-ing", "I was playing at 5."], ["Past Perfect", "had + V3", "I had played before he came."], ["Future Simple", "will + V", "I will play tomorrow."], ["Future Continuous", "will be + V-ing", "I will be playing at 5 tomorrow."], ["Future Perfect", "will have + V3", "I will have played by 6."]], "u": ["Спершу визначте: факт, процес, результат чи тривалість — і коли (теперішнє, минуле, майбутнє)."], "s": "", "x": [], "m": [["I am knowing.", "I know."]], "q": [["By next June I ___ school.", "will finish|will have finished|finish", "will have finished"], ["This time tomorrow I ___ on the beach.", "will lie|will be lying|lie", "will be lying"], ["She ___ here since 2019.", "works|has worked|worked", "has worked"], ["When I came, they ___ dinner.", "had|were having|have", "were having"]]}, "cond3": {"n": "Умовні речення 3 типу і змішані", "d": "Нереальне минуле, жаль про те, що вже сталося.", "f": [["Тип 3", "If + Past Perfect, would have + V3", "If I had studied, I would have passed."], ["Змішаний: минуле → зараз", "If + Past Perfect, would + дієслово", "If I had slept, I wouldn't be tired now."], ["Змішаний: завжди → минуле", "If + Past Simple, would have + V3", "If I were braver, I would have said it."]], "u": ["Жаль щодо минулого: If we had left earlier, we wouldn't have missed the train."], "s": "", "x": ["Скорочення: I'd have = I would have; If I'd known = If I had known."], "m": [["If I would have known, …", "If I had known, …"]], "q": [["If I had studied, I ___ the exam.", "would pass|would have passed|will pass", "would have passed"], ["If she ___ earlier, she wouldn't have missed the bus.", "left|had left|has left", "had left"], ["If I had eaten breakfast, I ___ hungry now.", "wouldn't be|wouldn't have been|won't be", "wouldn't be"], ["We ___ the match if we had trained more.", "would win|would have won|won", "would have won"]]}, "modalperf": {"n": "Модальні дієслова з перфектом", "d": "Здогадки про минуле і жаль.", "f": [["must have + V3", "напевно (упевненість)", "She must have forgotten."], ["can't have + V3", "не може бути", "He can't have seen us."], ["might / may / could have + V3", "можливо", "They might have got lost."], ["should have + V3", "варто було б (докір, жаль)", "You should have told me."], ["shouldn't have + V3", "не варто було", "I shouldn't have eaten so much."]], "u": ["Здогадка про минуле: The streets are wet — it must have rained.", "Жаль: I should have studied more."], "s": "", "x": [], "m": [["He must have went.", "He must have gone."]], "q": [["The streets are wet. It ___ rained.", "must have|can't have|should have", "must have"], ["He ___ stolen it — he was with me all day.", "can't have|must have|should have", "can't have"], ["You ___ told me! I would have helped.", "should have|must have|can't have", "should have"], ["She's late. She ___ missed the bus.", "might have|can't have|shouldn't have", "might have"]]}, "relative": {"n": "Підрядні означальні речення (who, which, that, whose)", "d": "Даємо додаткову інформацію про людину, предмет, місце.", "f": [["who", "люди", "The girl who lives next door is my friend."], ["which", "речі, тварини", "The book which I read was great."], ["that", "люди й речі (в означальних)", "The film that we saw was funny."], ["whose", "чий", "The boy whose dog was lost is sad."], ["where", "місце", "The town where I was born is small."], ["when", "час", "I remember the day when we met."]], "u": ["Означальні (без ком) потрібні, щоб зрозуміти, про кого йдеться. Неозначальні (з комами) — додаткова інформація: My mum, who is a doctor, works a lot."], "s": "", "x": ["У неозначальних (з комами) не можна that.", "Якщо who / which / that — додаток, його можна опустити: The book (that) I read."], "m": [["The man which lives here…", "The man who lives here…"], ["My dad, that is a pilot, …", "My dad, who is a pilot, …"]], "q": [["The woman ___ lives here is a teacher.", "who|which|whose", "who"], ["That's the girl ___ brother is famous.", "who|whose|which", "whose"], ["This is the house ___ I grew up.", "which|where|who", "where"], ["The phone ___ I bought is broken.", "who|which|whose", "which"]]}, "wish": {"n": "I wish / If only", "d": "Жаль і мрії.", "f": [["Про теперішнє", "wish + Past Simple", "I wish I had a dog. I wish I were taller."], ["Про минуле", "wish + Past Perfect", "I wish I hadn't said that."], ["Роздратування, бажання змін", "wish + would", "I wish you would stop talking."]], "u": ["If only звучить емоційніше: If only I knew the answer!"], "s": "", "x": ["wish + would не вживається про себе: не I wish I would…"], "m": [["I wish I have a dog.", "I wish I had a dog."], ["I wish I didn't say it yesterday.", "I wish I hadn't said it yesterday."]], "q": [["I wish I ___ more free time.", "have|had|will have", "had"], ["If only I ___ that!", "didn't say|hadn't said|don't say", "hadn't said"], ["I wish it ___ raining.", "would stop|stops|stopped to", "would stop"], ["I wish I ___ taller.", "am|were|will be", "were"]]}, "inversion": {"n": "Інверсія", "d": "Зворотний порядок слів для виразності — в есе й офіційному мовленні.", "f": [["Never / Rarely / Seldom", "+ допоміжне дієслово + підмет", "Never have I seen such a view."], ["Not only … but also", "Not only + доп. дієслово + підмет", "Not only did he win, but he also broke the record."], ["No sooner … than / Hardly … when", "+ had + підмет", "No sooner had I arrived than it started to rain."], ["Only then / Only after", "+ доп. дієслово + підмет", "Only then did I understand."]], "u": ["Робить мовлення емоційним і формальним."], "s": "", "x": [], "m": [["Never I have seen…", "Never have I seen…"]], "q": [["Never ___ such a beautiful view.", "I have seen|have I seen|I saw", "have I seen"], ["Not only ___ late, but he also forgot the tickets.", "he was|was he|he is", "was he"], ["Rarely ___ she complain.", "does|do|is", "does"], ["No sooner ___ arrived than it began to rain.", "I had|had I|did I", "had I"]]}, "complexobj": {"n": "Complex Object (складний додаток)", "d": "Коли ми хочемо, щоб хтось інший щось зробив, або бачимо, як хтось щось робить.", "f": [["want / would like / expect", "+ хтось + to + дієслово", "I want you to help me."], ["make / let", "+ хтось + дієслово без to", "Mum made me clean my room. Let me go."], ["see / hear / watch", "+ хтось + дієслово або -ing", "I saw him cross / crossing the road."]], "u": ["Займенники після дієслова — в об’єктній формі: me, you, him, her, us, them."], "s": "", "x": [], "m": [["I want that you help me.", "I want you to help me."], ["She made me to cry.", "She made me cry."]], "q": [["I want you ___ me.", "help|to help|helping", "to help"], ["My parents let me ___ late.", "stay|to stay|staying", "stay"], ["I heard her ___ a song.", "sing|to sing|sang", "sing"], ["We expect ___ to win.", "they|them|their", "them"]]}, "essay": {"n": "Есе-думка (opinion essay)", "d": "Структура і зв’язки для письмової частини іспиту.", "f": [["Вступ", "тема + ваша думка", "Nowadays… In my opinion, …"], ["Абзаци 1–2", "аргументи й приклади", "Firstly, … For example, …"], ["Абзац 3", "протилежна думка", "On the other hand, some people believe…"], ["Висновок", "повторіть думку іншими словами", "In conclusion, …"]], "u": ["Зв’язки: Firstly, Secondly, Moreover, Furthermore, However, On the other hand, For example, Therefore, As a result, In conclusion, To sum up."], "s": "", "x": ["Офіційний стиль: без скорочень (do not, а не don't) і розмовних слів.", "Перевіряйте потрібний обсяг — на іспиті зазвичай 100–150 слів."], "m": [["I think… I think… I think…", "In my opinion… / I believe… / It seems to me…"]], "q": [["___, I believe that school uniform is useful.", "In my opinion|Because|Although", "In my opinion"], ["It is cheap. ___, it is not very healthy.", "However|Because|So that", "However"], ["___, there are both advantages and disadvantages.", "In conclusion|Firstly|For example", "In conclusion"], ["Що краще для офіційного есе?", "don't|do not|dont", "do not"]]}};
+const RK=[['tobe','thisis','a_an','plural'],['havegot','can','thereis','prep'],['ps','pc','poss','tobe'],['waswere','past','comp','time'],['past','past','some','goingto'],['will','pp','comp','modals'],['ppps','pastc','usedto','articles'],['passive','ppc','cond01','reported'],['cond2','pastperf','reported','gerund'],['tenses','cond3','modalperf','relative'],['wish','inversion','complexobj','essay']];
+G.forEach((g,i)=>g.r.forEach((x,j)=>x[3]=RK[i][j]));
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S={};try{S=JSON.parse(localStorage.getItem('eng111')||'{}')}catch(e){}
+let db=null,uid=null,local=false,key=null,rec=null,busy=false,again=false,mode='reg';
+const persist=()=>{try{localStorage.setItem('eng111',JSON.stringify(S))}catch(e){}};
+const wait=(pr,ms)=>Promise.race([pr,new Promise((_,j)=>setTimeout(()=>j(0),ms))]);
+const accRef=k=>db.doc('data/users/'+uid+'/a'+k);
+async function getAcc(k){
+  if(local)return (S.accounts||{})[k]||null;
+  const sn=await wait(accRef(k).get(),10000);return sn.exists?{...sn.data()}:null;
+}
+async function putAcc(k,r){
+  if(local){S.accounts=S.accounts||{};S.accounts[k]=r;persist();return}
+  await accRef(k).set(r);
+}
+async function push(){
+  if(!rec||!key)return;
+  rec={...rec,done:S.done,best:S.best,ub:S.ub,last:S.last||rec.grade};
+  if(local){S.accounts[key]=rec;persist();return}
+  if(busy){again=true;return}
+  busy=true;try{await accRef(key).set(rec)}catch(e){}
+  busy=false;if(again){again=false;push()}
+}
+const save=()=>{persist();push()};
+S.done=S.done||{};S.best=S.best||{};S.ub=S.ub||{};
+let cur=5,vu=-1,qm='w';
+
+const wins=$('wins');
+const pos=[];
+for(let i=0;i<6;i++)pos.push([84+i*77,100,64,72]);
+for(let i=0;i<5;i++)pos.push([140+i*78,218,66,58]);
+wins.innerHTML=pos.map((p,i)=>`<a class="win" href="#grade-${i+1}" aria-label="${i+1} клас"><rect x="${p[0]}" y="${p[1]}" width="${p[2]}" height="${p[3]}" rx="10"/><text x="${p[0]+p[2]/2}" y="${p[1]+p[3]/2}">${i+1}</text></a>`).join('');
+
+function grades(){
+  $('grades').innerHTML=G.map((g,i)=>`<a href="#grade-${i+1}" class="${i+1==cur?'on':''}" aria-label="${i+1} клас"${i+1==cur?' aria-current="page"':''}>${i+1}${S.best[i+1]>=4?'<i></i>':''}</a>`).join('');
+  wins.querySelectorAll('.win').forEach((w,i)=>w.classList.toggle('on',i+1==cur));
+}
+function topics(){
+  const g=G[cur-1],d=S.done[cur]||[];
+  $('th').textContent=g.b?'Юніти підручника '+g.b:g.k?'Теми року за блоками':'Теми року';
+  $('topics').innerHTML=g.t.map((t,i)=>((g.b||g.k)&&i%4==0?`<li class="blk">Блок ${i/4+1}</li>`:'')+`<li><label><input type="checkbox" id="t${cur}-${i}" data-i="${i}"${d.includes(i)?' checked':''}><span>${esc(t)}</span></label></li>`).join('');
+  const n=d.length;$('tb').style.width=(n/g.t.length*100)+'%';
+  $('tp').textContent=`${g.b?'Пройдено юнітів':'Пройдено тем'}: ${n} з ${g.t.length}`;
+}
+function render(){
+  const g=G[cur-1];
+  $('gt').textContent=cur+' клас';$('gl').textContent='Рівень '+g.l;
+  $('gm').textContent=S.best[cur]!=null?`Найкращий результат тесту: ${S.best[cur]} з 5`:'Тест ще не пройдено';
+  topics();
+  $('rules').innerHTML=g.r.map(r=>`<button type="button" class="rule" data-k="${r[3]}"><h4>${esc(r[0])}</h4><p>${esc(r[1])}</p><p class="ex">${esc(r[2])}</p><span class="more">Повне правило і тест</span></button>`).join('');
+  vocab();
+  quiz();grades();
+}
+function vocab(){
+  const g=G[cur-1];
+  const vs=g.v&&g.v.some(Boolean);$('vu').hidden=!vs;
+  if(vs){
+    if(!g.v[vu]){const d=S.done[cur]||[];vu=g.v.findIndex((x,i)=>x&&!d.includes(i));if(vu<0)vu=g.v.findIndex(Boolean)}
+    $('vu').innerHTML=g.v.map((x,i)=>`<button type="button" role="tab" data-u="${i}" aria-selected="${i===vu}"${x?'':' disabled'} aria-label="${esc(g.t[i])}">${i+1}${(S.ub[cur]||{})[i]>=5?'<i></i>':''}</button>`).join('');
+    $('vt').textContent=g.t[vu];
+  }else $('vt').textContent='';
+  $('wl').innerHTML=(vs?g.v[vu]:g.w).split(';').map(x=>{const[e,r]=x.split('|');return `<div class="w" tabindex="0" role="button"><div><b>${esc(e)}</b><span>${esc(r)}</span></div><button class="say" data-w="${esc(e)}" aria-label="Вимовити ${esc(e)}"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></div>`}).join('');
+}
+const sh=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const op=o=>Array.isArray(o)?o:o.split('|');
+function mkQuiz(box,qs,done,again){
+  const pk=[];delete box.dataset.done;
+  box.innerHTML=qs.map((q,i)=>`<div class="q"><p>${i+1}. ${esc(q[0])}</p><div class="opts" data-q="${i}">${q[1].map(o=>`<button type="button" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div></div>`).join('')+`<div class="qfoot"><button class="btn" type="button" data-a="check">Перевірити</button><button class="btn alt" type="button" data-a="again">Ще раз</button><span class="sc" aria-live="polite"></span></div>`;
+  box.onclick=e=>{
+    const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.a==='again'){again();return}
+    if(b.dataset.a==='check'){
+      if(box.dataset.done)return;box.dataset.done=1;let n=0;
+      box.querySelectorAll('.opts').forEach((o,i)=>{o.querySelectorAll('button').forEach(x=>{if(x.dataset.o===qs[i][2])x.classList.add('ok');else if(x.dataset.o===pk[i])x.classList.add('bad')});if(pk[i]===qs[i][2])n++});
+      const t=qs.length;box.querySelector('.sc').textContent=`${n} з ${t}`+(n===t?' — чудово!':n>=t-1?' — добре!':' — повторіть і спробуйте ще');
+      if(done)done(n);return;
+    }
+    const o=b.parentElement;if(!o.classList.contains('opts')||box.dataset.done)return;
+    o.querySelectorAll('button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');pk[+o.dataset.q]=b.dataset.o;
+  };
+}
+function wordQs(src,g){
+  const pool=[...(g.v||[]),g.w].filter(Boolean).join(';').split(';').map(x=>x.split('|'));
+  return sh(src.split(';').map(x=>x.split('|'))).slice(0,6).map((w,i)=>{
+    const ot=sh(pool.filter(x=>x[0]!==w[0]&&x[1]!==w[1])).slice(0,2);
+    return i%2?[`Як англійською «${w[1]}»?`,sh([w[0],...ot.map(x=>x[0])]),w[0]]:[`Як перекладається «${w[0]}»?`,sh([w[1],...ot.map(x=>x[1])]),w[1]];
+  });
+}
+function quiz(){
+  const g=G[cur-1],vs=g.v&&g.v.some(Boolean)&&g.v[vu];
+  $('qtW').textContent=vs?'Слова: Unit '+(vu+1):'Слова класу';
+  $('qtW').setAttribute('aria-selected',qm==='w');
+  const hasU=qm==='w'&&g.v&&g.v.some(Boolean);$('qu').hidden=!hasU;
+  if(hasU)$('qu').innerHTML=g.v.map((x,i)=>`<button type="button" role="tab" data-u="${i}" aria-selected="${i===vu}"${x?'':' disabled'} aria-label="${esc(g.t[i])}">${i+1}${(S.ub[cur]||{})[i]>=5?'<i></i>':''}</button>`).join('');$('qtG').setAttribute('aria-selected',qm==='g');
+  if(qm==='g'){
+    $('qsub').textContent='Запитання з граматики '+cur+' класу.';
+    mkQuiz($('qs'),g.q.map(q=>[q[0],op(q[1]),q[2]]),n=>{
+      if(S.best[cur]==null||n>S.best[cur]){S.best[cur]=n;save()}
+      $('gm').textContent=`Найкращий результат тесту: ${S.best[cur]} з 5`;grades();
+    },quiz);
+  }else{
+    const k=vs?vu:'all',b=(S.ub[cur]||{})[k];
+    $('qsub').textContent=(vs?'Оберіть юніт. Зараз: '+g.t[vu]:'Слова '+cur+' класу')+'. Запитання щоразу нові.'+(b!=null?` Найкращий результат: ${b} з 6.`:'');
+    mkQuiz($('qs'),wordQs(vs?g.v[vu]:g.w,g),n=>{
+      S.ub[cur]=S.ub[cur]||{};
+      if(!(S.ub[cur][k]>=n)){S.ub[cur][k]=n;save()}
+      if(vs){vocab();const d=$('qu').querySelector(`[data-u="${vu}"]`);if(d&&n>=5&&!d.querySelector('i'))d.insertAdjacentHTML('beforeend','<i></i>')}
+    },quiz);
+  }
+}
+function openG(k){
+  const t=GR[k];if(!t)return;
+  $('gdT').textContent=t.n;
+  const li=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+  $('gdB').innerHTML=`<p>${esc(t.d)}</p><h3>Як утворюється</h3><div class="scroll"><table class="ft"><tbody>${t.f.map(f=>`<tr><td>${esc(f[0])}</td><td>${esc(f[1])}</td><td>${esc(f[2])}</td></tr>`).join('')}</tbody></table></div><h3>Коли вживається</h3>${li(t.u)}`+
+    (t.s?`<h3>Слова-підказки</h3><p>${esc(t.s)}</p>`:'')+(t.x.length?`<h3>Запам’ятайте</h3>${li(t.x)}`:'')+
+    (t.m.length?`<h3>Типові помилки</h3><div class="mis">${t.m.map(m=>`<div>Неправильно: <s>${esc(m[0])}</s><br>Правильно: <b>${esc(m[1])}</b></div>`).join('')}</div>`:'');
+  const run=()=>mkQuiz($('gdQ'),t.q.map(q=>[q[0],sh(op(q[1])),q[2]]),null,run);run();
+  $('gov').hidden=false;$('gov').firstElementChild.scrollTop=0;$('gdX').focus();
+}
+function route(){
+  const m=location.hash.match(/^#grade-(\d+)$/);
+  if(m&&+m[1]>=1&&+m[1]<=11){if(cur!==+m[1])vu=-1;cur=+m[1];S.last=cur;save();render();$('grade').scrollIntoView();}
+}
+
+$('topics').addEventListener('change',e=>{
+  const i=+e.target.dataset.i;let d=S.done[cur]||[];
+  d=e.target.checked?[...new Set([...d,i])]:d.filter(x=>x!==i);S.done[cur]=d;save();topics();
+});
+$('wl').addEventListener('click',e=>{
+  const b=e.target.closest('.say');
+  if(b){e.stopPropagation();try{const u=new SpeechSynthesisUtterance(b.dataset.w);u.lang='en-GB';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(err){}return}
+  const c=e.target.closest('.w');if(c)c.classList.toggle('open');
+});
+$('vu').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;vu=+b.dataset.u;vocab();if(qm==='w')quiz()});
+$('wl').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('w')){e.preventDefault();e.target.classList.toggle('open')}});
+$('hideBtn').addEventListener('click',e=>{
+  const on=$('wl').classList.toggle('hide');e.currentTarget.setAttribute('aria-pressed',on);
+  e.currentTarget.textContent=on?'Показати переклад':'Сховати переклад';
+  $('wl').querySelectorAll('.open').forEach(x=>x.classList.remove('open'));
+});
+$('qtW').addEventListener('click',()=>{qm='w';quiz()});
+$('qu').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;vu=+b.dataset.u;vocab();quiz();const s=$('qu').querySelector('[aria-selected=true]');if(s)s.focus()});
+$('qtG').addEventListener('click',()=>{qm='g';quiz()});
+$('rules').addEventListener('click',e=>{const b=e.target.closest('.rule');if(b)openG(b.dataset.k)});
+$('gref').innerHTML=Object.keys(GR).map(k=>`<button type="button" data-k="${k}">${esc(GR[k].n)}</button>`).join('');
+$('gref').addEventListener('click',e=>{const b=e.target.closest('button');if(b)openG(b.dataset.k)});
+$('gdX').addEventListener('click',()=>{$('gov').hidden=true});
+$('gov').addEventListener('click',e=>{if(e.target.id==='gov')$('gov').hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('gov').hidden=true});
+window.addEventListener('hashchange',route);
+
+const opts=G.map((g,i)=>`<option value="${i+1}">${i+1} клас</option>`).join('');
+$('rGrade').innerHTML=opts;$('gGrade').innerHTML=opts;
+function pick(sel){
+  const box=document.createElement('div');box.className='gpick';box.setAttribute('role','radiogroup');box.setAttribute('aria-labelledby',sel.id+'L');
+  box.innerHTML=G.map((g,i)=>`<button type="button" role="radio" data-g="${i+1}" aria-label="${i+1} клас, ${esc(g.l)}">${i+1}<small>${esc(g.l)}</small></button>`).join('');
+  sel.after(box);
+  const sync=()=>box.querySelectorAll('button').forEach(b=>{const on=b.dataset.g==sel.value;b.setAttribute('aria-checked',on);b.tabIndex=on?0:-1});
+  box.addEventListener('click',e=>{const b=e.target.closest('button');if(b){sel.value=b.dataset.g;sync()}});
+  box.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(!d)return;e.preventDefault();const v=Math.min(11,Math.max(1,+sel.value+d));sel.value=v;sync();box.querySelector(`[data-g="${v}"]`).focus()});
+  sel.sync=sync;sync();
+}
+pick($('gGrade'));pick($('rGrade'));
+const enc=t=>new TextEncoder().encode(t);
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+const sha=async t=>hex(await crypto.subtle.digest('SHA-256',enc(t))).slice(0,32);
+async function hashPw(pw,salt){
+  const k=await crypto.subtle.importKey('raw',enc(pw),'PBKDF2',false,['deriveBits']);
+  return hex(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:enc(salt),iterations:150000},k,256));
+}
+function who(){$('acct').textContent=rec?rec.name+', '+rec.grade+' кл.':'Профіль'}
+function login(k,r){
+  key=k;rec=r;S.done=r.done||{};S.best=r.best||{};S.ub=r.ub||{};S.last=r.last||r.grade;S.session=k;persist();
+}
+function enter(){
+  $('gate').hidden=true;document.body.classList.remove('gated');who();
+  vu=-1;cur=S.last||rec.grade;render();
+  if(location.hash!=='#grade-'+cur)history.replaceState(null,'','#grade-'+cur);
+  scrollTo(0,0);
+}
+function setMode(m){
+  mode=m;const reg=m==='reg';
+  $('tReg').setAttribute('aria-selected',reg);$('tLog').setAttribute('aria-selected',!reg);
+  $('xName').hidden=!reg;$('xReg').hidden=!reg;
+  $('gTitle').textContent=reg?'Реєстрація учня':'Вхід';
+  $('gSave').textContent=reg?'Зареєструватися':'Увійти';
+  $('gPass').autocomplete=reg?'new-password':'current-password';
+  $('gSub').textContent=reg?'Створіть акаунт: ім’я, пошта, пароль і клас.':'Введіть пошту й пароль, які вказували під час реєстрації.';
+  $('gMsg').textContent='';
+}
+function showForm(){$('gLoad').hidden=true;$('gBody').hidden=false;$('gGrade').value=cur;$('gGrade').sync();(mode==='reg'?$('gName'):$('gMail')).focus()}
+$('tReg').addEventListener('click',()=>setMode('reg'));
+$('tLog').addEventListener('click',()=>setMode('log'));
+$('gShow').addEventListener('change',e=>{const t=e.target.checked?'text':'password';$('gPass').type=t;$('gPass2').type=t});
+$('gForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const m=$('gMsg'),email=$('gMail').value.trim().toLowerCase(),pw=$('gPass').value;
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){m.textContent='Введіть правильну електронну пошту';$('gMail').focus();return}
+  if(pw.length<6){m.textContent='Пароль має бути не коротшим за 6 символів';$('gPass').focus();return}
+  let name='',grade=0;
+  if(mode==='reg'){
+    name=$('gName').value.trim();grade=+$('gGrade').value;
+    if(!name){m.textContent='Введіть ім’я';$('gName').focus();return}
+    if(pw!==$('gPass2').value){m.textContent='Паролі не збігаються';$('gPass2').focus();return}
+  }
+  $('gSave').disabled=true;m.textContent=mode==='reg'?'Створюємо акаунт…':'Перевіряємо…';
+  try{
+    const k=await sha(email),r=await getAcc(k);
+    if(mode==='reg'){
+      if(r){m.textContent='Ця пошта вже зареєстрована. Відкрийте вкладку «Вхід».'}
+      else{
+        const salt=hex(crypto.getRandomValues(new Uint8Array(16)));
+        const nr={email,name,grade,created:Date.now(),salt,hash:await hashPw(pw,salt),done:S.done,best:S.best,ub:S.ub,last:grade};
+        await putAcc(k,nr);login(k,nr);$('gForm').reset();enter();
+      }
+    }else{
+      if(!r)m.textContent='Акаунт із такою поштою не знайдено. Зареєструйтеся.';
+      else if(await hashPw(pw,r.salt)!==r.hash)m.textContent='Неправильний пароль';
+      else{login(k,r);$('gForm').reset();enter()}
+    }
+  }catch(err){m.textContent='Не вдалося зв’язатися зі сховищем. Спробуйте ще раз.'}
+  $('gSave').disabled=false;
+});
+function open(){
+  $('msg').textContent='';$('regSub').textContent='Пошта: '+rec.email;
+  $('rName').value=rec.name;$('rGrade').value=rec.grade;$('rGrade').sync();
+  $('ov').hidden=false;$('rName').focus();
+}
+const close=()=>{$('ov').hidden=true};
+$('acct').addEventListener('click',open);
+$('rCancel').addEventListener('click',close);
+$('rOut').addEventListener('click',()=>{
+  close();key=null;rec=null;S.session=null;S.done={};S.best={};S.ub={};persist();who();
+  setMode('log');showForm();$('gate').hidden=false;document.body.classList.add('gated');
+});
+$('ov').addEventListener('click',e=>{if(e.target.id==='ov')close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ov').hidden)close()});
+$('reg').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const name=$('rName').value.trim(),grade=+$('rGrade').value;
+  if(!name){$('msg').textContent='Введіть ім’я';return}
+  $('rSave').disabled=true;$('msg').textContent='Зберігаємо…';
+  const nr={...rec,name,grade,done:S.done,best:S.best,ub:S.ub};
+  try{await putAcc(key,nr);rec=nr;close();who()}catch(err){$('msg').textContent='Не вдалося зберегти. Спробуйте ще раз.'}
+  $('rSave').disabled=false;
+});
+(async()=>{
+  try{
+    const C=window.claude;
+    const user=C?await wait(C.use('user'),8000):null;db=C?await wait(C.use('db'),8000):null;
+    if(!user||!db)throw 0;
+    uid=await user.id();
+  }catch(e){db=null;uid=null;local=true}
+  if(!window.crypto||!crypto.subtle){$('gLoad').textContent='Цей браузер не підтримує захист пароля. Відкрийте сайт в іншому браузері.';return}
+  if(S.session){try{const r=await getAcc(S.session);if(r){login(S.session,r);enter();return}}catch(e){}}
+  let old=local?S.prof:null;
+  if(!local){try{const sn=await wait(db.doc('data/users/'+uid+'/profile').get(),10000);if(sn.exists)old=sn.data()}catch(e){}}
+  if(old){
+    $('gName').value=String(old.name||'');cur=+old.grade||cur;
+    const dn=old.done||{},bs=old.best||{};
+    for(const k in dn)S.done[k]=[...new Set([...(S.done[k]||[]),...dn[k]])];
+    for(const k in bs)if(S.best[k]==null||bs[k]>S.best[k])S.best[k]=bs[k];
+  }
+  setMode(local&&Object.keys(S.accounts||{}).length?'log':'reg');showForm();
+})();
+cur=S.last||5;
+if(/^#grade-\d+$/.test(location.hash))route();else render();
+}
+</script>
+</body>
+</html>
